@@ -1,0 +1,11 @@
+{
+    "name": "PermissionGroup",
+    "alias": "permissiongroup",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Admin\\PermissionGroup\\Providers\\PermissionGroupServiceProvider"
+    ],
+    "files": []
+}

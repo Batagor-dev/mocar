@@ -1,0 +1,170 @@
+<?php
+
+use Modules\User\Interfaces\UserServiceInterface;
+use Modules\Permission\Interfaces\PermissionServiceInterface;
+use Modules\PermissionGroup\Interfaces\PermissionGroupServiceInterface;
+use Modules\Role\Interfaces\RoleServiceInterface;
+use Modules\MenuGroup\Interfaces\MenuGroupServiceInterface;
+use Modules\Menu\Interfaces\MenuServiceInterface;
+
+use Diglactic\Breadcrumbs\Breadcrumbs;
+use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
+
+// Dashboard
+Breadcrumbs::for('dashboard.index', function (BreadcrumbTrail $trail) {
+    $trail->push('Dashboard', route('dashboard.index'));
+});
+
+// Dashboard > Daftar Pengguna
+Breadcrumbs::for('user.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Pengguna', route('user.index'));
+});
+
+// Dashboard > Daftar Pengguna > Tambah Pengguna
+Breadcrumbs::for('user.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('user.index');
+    $trail->push('Tambah Pengguna', route('user.create'));
+});
+
+// Dashboard > Daftar Pengguna > Edit Pengguna
+Breadcrumbs::for('user.edit', function (BreadcrumbTrail $trail, $id) {
+    $user = app(UserServiceInterface::class)->find($id);
+    $trail->parent('user.index');
+    $trail->push('Edit '.$user->username, route('user.edit', ['user' => $id]));
+});
+
+// Dashboard > Daftar Pengguna > Show Pengguna
+Breadcrumbs::for('user.show', function (BreadcrumbTrail $trail, $id) {
+    $user = app(UserServiceInterface::class)->find($id);
+    $trail->parent('user.index');
+    $trail->push('Profile '.$user->username, route('user.show', ['user' => $id]));
+});
+
+// Dashboard > Daftar Pengguna > Peran Pengguna
+Breadcrumbs::for('user.role.create', function (BreadcrumbTrail $trail, $id) {
+    $user = app(UserServiceInterface::class)->find($id);
+    $trail->parent('user.index');
+    $trail->push('Peran '.$user->username, route('user.role.create', ['user' => $id]));
+});
+
+
+// Dashboard > Daftar Permission
+Breadcrumbs::for('permission.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Permission', route('permission.index'));
+});
+
+// Dashboard > Daftar Permission > Tambah Permission
+Breadcrumbs::for('permission.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('permission.index');
+    $trail->push('Tambah Permission', route('permission.create'));
+});
+
+// Dashboard > Daftar Permission > Edit Permission
+Breadcrumbs::for('permission.edit', function (BreadcrumbTrail $trail, $id) {
+    $permission = app(PermissionServiceInterface::class)->find($id);
+    $trail->parent('permission.index');
+    $trail->push('Edit '.$permission->name, route('permission.edit',$id));
+});
+
+// Dashboard > Daftar Permission Group
+Breadcrumbs::for('permission-group.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Permission Group', route('permission-group.index'));
+});
+
+// Dashboard > Daftar Permission Group > Tambah Permission Group
+Breadcrumbs::for('permission-group.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('permission-group.index');
+    $trail->push('Tambah Permission Group', route('permission-group.create'));
+});
+
+// Dashboard > Daftar Permission Group > Edit Permission Group
+Breadcrumbs::for('permission-group.edit', function (BreadcrumbTrail $trail, $id) {
+    $permissionGroup = app(PermissionGroupServiceInterface::class)->find($id);
+    $trail->parent('permission-group.index');
+    $trail->push('Edit '.$permissionGroup->name, route('permission-group.edit',$id));
+});
+
+// Dashboard > Daftar Role
+Breadcrumbs::for('role.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Role', route('role.index'));
+});
+
+// Dashboard > Daftar Role > Tambah Role
+Breadcrumbs::for('role.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('role.index');
+    $trail->push('Tambah Role', route('role.create'));
+});
+
+// Dashboard > Daftar Role > Edit Role
+Breadcrumbs::for('role.edit', function (BreadcrumbTrail $trail, $id) {
+    $role = app(RoleServiceInterface::class)->find($id);
+    $trail->parent('role.index');
+    $trail->push('Edit '.$role->name, route('role.edit',$id));
+});
+
+// Dashboard > Daftar Role > Permission
+Breadcrumbs::for('role.permission.create', function (BreadcrumbTrail $trail, $id) {
+    $role = app(RoleServiceInterface::class)->find($id);
+    $trail->parent('role.index');
+    $trail->push('Permission '.$role->name, route('role.permission.create',$id));
+});
+
+// Dashboard > Daftar Menu Group
+Breadcrumbs::for('menu-group.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Menu Group', route('menu-group.index'));
+});
+
+// Dashboard > Daftar Menu Group > Tambah Menu Group
+Breadcrumbs::for('menu-group.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('menu-group.index');
+    $trail->push('Tambah Menu Group', route('menu-group.create'));
+});
+
+// Dashboard > Daftar Menu Group > Edit Menu Group
+Breadcrumbs::for('menu-group.edit', function (BreadcrumbTrail $trail, $id) {
+    $menuGroup = app(MenuGroupServiceInterface::class)->find($id);
+    $trail->parent('menu-group.index');
+    $trail->push('Edit '.$menuGroup->name, route('menu-group.edit',$id));
+});
+
+// Dashboard > Daftar Menu
+Breadcrumbs::for('menu.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Menu', route('menu.index'));
+});
+
+// Dashboard > Daftar Menu > Tambah Menu
+Breadcrumbs::for('menu.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('menu.index');
+    $trail->push('Tambah Menu', route('menu.create'));
+});
+
+// Dashboard > Daftar Menu > Edit Menu
+Breadcrumbs::for('menu.edit', function (BreadcrumbTrail $trail, $id) {
+    $menu = app(MenuServiceInterface::class)->find($id);
+    $trail->parent('menu.index');
+    $trail->push('Edit '.$menu->nama, route('menu.edit',$id));
+});
+
+// Dashboard > Pengaturan Umum
+Breadcrumbs::for('pengaturan-umum.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Pengaturan Umum Website', route('pengaturan-umum.index'));
+});
+
+// Dashboard > Pengaturan SEO
+Breadcrumbs::for('pengaturan-seo.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Pengaturan SEO Website', route('pengaturan-seo.index'));
+});
+
+// Dashboard > Profile
+Breadcrumbs::for('profile.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Profile', route('profile.index'));
+});

@@ -1,0 +1,158 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Admin\Menu\Entities\Models\Menu;
+use Admin\PermissionGroup\Entities\Models\PermissionGroup;
+use Admin\MenuGroup\Entities\Models\MenuGroup;
+
+class MenuSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        MenuGroup::create([
+            'name' => 'Dashboard',
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Dashboard',
+            'route'                 => 'dashboard.index',
+            'status'                => 'Active',
+            'icon'                  => 'home',
+            'sort'                  => 1,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Dashboard')->id,
+            'menu_id'               => null,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Dashboard')->id,
+        ]);
+
+        MenuGroup::create([
+            'name' => 'Setting',
+        ]);
+
+        $setting_admin_menu = Menu::create([
+            'nama'                  => 'Administrator Setting',
+            'route'                 => null,
+            'status'                => 'Active',
+            'icon'                  => 'settings',
+            'sort'                  => 2,
+            'permission_group_id'   => null,
+            'menu_id'               => null,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        $users_management_menu = Menu::create([
+            'nama'                  => 'Users Management',
+            'route'                 => null,
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 1,
+            'permission_group_id'   => null,
+            'menu_id'               => $setting_admin_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'List Users',
+            'route'                 => 'user.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 1,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','User')->id,
+            'menu_id'               => $users_management_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Permission Group',
+            'route'                 => 'permission-group.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 2,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Permission Group')->id,
+            'menu_id'               => $users_management_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Permission',
+            'route'                 => 'permission.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 3,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Permission')->id,
+            'menu_id'               => $users_management_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Role',
+            'route'                 => 'role.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 4,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Role')->id,
+            'menu_id'               => $users_management_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        $configuration_menu = Menu::create([
+            'nama'                  => 'Configuration Menu',
+            'route'                 => null,
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 2,
+            'permission_group_id'   => null,
+            'menu_id'               => $setting_admin_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Menu Group',
+            'route'                 => 'menu-group.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 1,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Menu')->id,
+            'menu_id'               => $configuration_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Menu',
+            'route'                 => 'menu.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 1,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Menu')->id,
+            'menu_id'               => $configuration_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Pengaturan SEO',
+            'route'                 => 'pengaturan-seo.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 4,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Pengaturan SEO')->id,
+            'menu_id'               => $setting_admin_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Pengaturan Umum',
+            'route'                 => 'pengaturan-umum.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 3,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Pengaturan Umum')->id,
+            'menu_id'               => $setting_admin_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
+        ]);
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "Admin",
+    "alias": "admin",
+    "active": true,
+    "priority": 0,
+    "providers": [
+        "Admin\\Providers\\AdminServiceProvider"
+    ],
+    "files": []
+}

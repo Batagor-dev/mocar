@@ -1,0 +1,12 @@
+{
+    "User": true,
+    "Profile": true,
+    "PermissionGroup": true,
+    "Permission": true,
+    "Role": true,
+    "AccessControl": true,
+    "MenuGroup": true,
+    "Menu": true,
+    "Pengaturan": true,
+    "Admin": true
+}

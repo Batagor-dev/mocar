@@ -1,0 +1,11 @@
+{
+    "name": "MenuGroup",
+    "alias": "menugroup",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Admin\\MenuGroup\\Providers\\MenuGroupServiceProvider"
+    ],
+    "files": []
+}
