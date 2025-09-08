@@ -13,9 +13,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+// Route::get('/', function () {
+//     return view('welcome');
+// })->name('home');
+
+Route::get('/', [App\Http\Controllers\FrontController::class, 'home'])->name('home');
+
+// Route ke Blog
+Route::get('/blog', [App\Http\Controllers\FrontController::class, 'blog'])->name('blog');
+
+// Route ke Contact
+Route::get('/contact', [App\Http\Controllers\FrontController::class, 'contact'])->name('contact');
 
 Route::middleware(['auth', 'verified', 'checking.user'])->group(function () {
     Route::prefix('admin')->group(function () {

@@ -3,6 +3,7 @@
 return [
 
     'paths' => [
+        'frontend' => env('ASSETX_FRONTEND', 'frontend/'),
         'template' => env('ASSETX_TEMPLATE', 'assets/templates/'),
         'page'     => env('ASSETX_PAGE', 'assets/pages/'),
         'storage'  => env('ASSETX_STORAGE', 'storage/'),
