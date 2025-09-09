@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ settings('app_locale') }}">
+<html lang="{{ setting('general.app_locale') }}">
 
     <head>
 
@@ -8,7 +8,11 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-        {!! SEO::generate() !!}
+        {!! SEOMeta::generate() !!}
+        {!! OpenGraph::generate() !!}
+        {!! Twitter::generate() !!}
+        {!! JsonLd::generate() !!}
+        {{-- {!! JsonLdMulti::generate() !!} --}}
 
         <!-- App favicon -->
         <link rel="shortcut icon" href="{{ assetx('template','images/favicon.ico') }}">

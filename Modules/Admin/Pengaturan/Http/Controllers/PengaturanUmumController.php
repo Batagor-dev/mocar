@@ -5,19 +5,21 @@ namespace Admin\Pengaturan\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-
 use Admin\Pengaturan\Http\Requests\UpdateGeneralSettingRequest;
-use Admin\Pengaturan\Http\Requests\UpdateGeneralSettingSEORequest;
-use App\Settings\GeneralSettings;
-
 use Admin\Pengaturan\Interfaces\PengaturanServiceInterface;
 use Illuminate\Support\Facades\Gate;
 
 class PengaturanUmumController extends Controller
 {
+    protected PengaturanServiceInterface $service;
+
+    public function __construct(PengaturanServiceInterface $service)
+    {
+        $this->service = $service;
+    }
+
     /**
-     * Display a listing of the resource.
-     * @return Renderable
+     * Display settings
      */
     public function index(): Renderable
     {
@@ -28,15 +30,13 @@ class PengaturanUmumController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
-     * @param UpdateGeneralSettingRequest $request
-     * @param int $id
-     * @return Renderable
+     * Update settings
      */
-    public function update(UpdateGeneralSettingRequest $request, PengaturanServiceInterface $generalSettingServices, GeneralSettings $settings)
+    public function update(UpdateGeneralSettingRequest $request)
     {
         Gate::authorize('umum.create');
         $this->service->update($request);
         return redirect()->back()->with('success', 'Settings updated!');
     }
 }
+

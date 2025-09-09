@@ -22,11 +22,11 @@ class UpdateGeneralSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'app_name' => 'required|string',
-            'app_url' => 'required|url',
-            'app_locale' => 'required|string',
-            'app_timezone' => 'required|string',
-            'mail_from_address' => 'required|email',
+            'general.app_name' => 'required|string',
+            'general.app_url' => 'required|url',
+            'general.app_locale' => 'required|string',
+            'general.app_timezone' => 'required|string',
+            'general.mail_from_address' => 'required|email',
         ];
     }
 }

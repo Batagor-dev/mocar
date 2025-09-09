@@ -170,7 +170,6 @@ class MenuService extends BaseService implements MenuServiceInterface
                     ['permission_group_id','=',$menu->permission_group_id]
                 ])->pluck('name')->toArray();
                 if($user->canAny($permissions)){
-                    \Log::info('Masuk');
                     $data['id']     = $menu->uuid;
                     $data['label']  = $menu->nama;
                     $data['icon']   = $menu->icon;
@@ -178,7 +177,6 @@ class MenuService extends BaseService implements MenuServiceInterface
                     $data['child']  = null;
 
                 }
-                \Log::info('Tidak');
             } else {
 
                 $data_child = array();

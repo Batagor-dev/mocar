@@ -5,18 +5,21 @@ namespace Admin\Pengaturan\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-
 use Admin\Pengaturan\Http\Requests\UpdateGeneralSettingSEORequest;
-use App\Settings\GeneralSettings;
-
 use Admin\Pengaturan\Interfaces\PengaturanServiceInterface;
 use Illuminate\Support\Facades\Gate;
 
 class PengaturanSEOController extends Controller
 {
+    protected PengaturanServiceInterface $service;
+
+    public function __construct(PengaturanServiceInterface $service)
+    {
+        $this->service = $service;
+    }
+
     /**
-     * Display a listing of the resource.
-     * @return Renderable
+     * Display SEO settings
      */
     public function index(): Renderable
     {
@@ -27,10 +30,7 @@ class PengaturanSEOController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
-     * @param UpdateGeneralSettingSEORequest $request
-     * @param int $id
-     * @return Renderable
+     * Update SEO settings
      */
     public function update(UpdateGeneralSettingSEORequest $request)
     {
@@ -40,3 +40,4 @@ class PengaturanSEOController extends Controller
         return redirect()->back()->with('success', 'SEO settings updated!');
     }
 }
+
