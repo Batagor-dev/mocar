@@ -63,7 +63,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // untuk semua layout yang pakai <title>
-        View::composer('layouts.admin.main', function ($view) {
+        View::composer('*', function ($view) {
             $title = 'Home';   // default
 
             if (Breadcrumbs::exists()) {
