@@ -18,6 +18,7 @@ class SettingSeeder extends Seeder
             ['group' => 'general', 'name' => 'app_url',           'payload' => json_encode(config('app.url', 'http://localhost:8000'))],
             ['group' => 'general', 'name' => 'app_locale',        'payload' => json_encode(config('app.locale', 'id'))],
             ['group' => 'general', 'name' => 'app_timezone',      'payload' => json_encode(config('app.timezone', 'Asia/Jakarta'))],
+            ['group' => 'general', 'name' => 'app_logo',          'payload' => json_encode('')],
             ['group' => 'general', 'name' => 'mail_from_address', 'payload' => json_encode(config('mail.from.address', 'admin@example.com'))],
 
             ['group' => 'general', 'name' => 'seo_title',       'payload' => json_encode("LAB KERKOM IT - CMS Modern untuk Tim IT")],

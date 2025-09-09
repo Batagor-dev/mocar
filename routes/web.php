@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Spatie\Sitemap\SitemapGenerator;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,13 @@ Route::get('/blog-detail', [App\Http\Controllers\FrontController::class, 'blogDe
 
 // Route ke Contact
 Route::get('/contact', [App\Http\Controllers\FrontController::class, 'contact'])->name('contact');
+
+Route::get('/sitemap.xml', function () {
+    SitemapGenerator::create(config('app.url'))
+        ->writeToFile(public_path('sitemap.xml'));
+
+    return response()->download(public_path('sitemap.xml'));
+});
 
 Route::middleware(['auth', 'verified', 'checking.user'])->group(function () {
     Route::prefix('admin')->group(function () {

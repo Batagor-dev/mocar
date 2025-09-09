@@ -23,6 +23,7 @@
         "spatie/laravel-medialibrary": "^11.14",
         "spatie/laravel-permission": "^6.21",
         "spatie/laravel-settings": "^3.4",
+        "spatie/laravel-sitemap": "^7.3",
         "spatie/laravel-sluggable": "^3.7",
         "yajra/laravel-datatables": "10"
     },
