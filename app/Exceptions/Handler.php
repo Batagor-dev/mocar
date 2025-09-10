@@ -45,4 +45,22 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    public function render($request, Throwable $e)
+    {
+        // API/Ajax response
+        if ($request->expectsJson() || $request->is('api/*')) {
+            $statusCode = $e instanceof HttpException ? $e->getStatusCode() : 500;
+            $message = $e->getMessage() ?: 'Kesalahan Server Internal';
+
+            return response()->json([
+                'success' => false,
+                'error' => $message,
+                'code' => $statusCode,
+            ], $statusCode);
+        }
+
+        // Web response menggunakan default Laravel
+        return parent::render($request, $e);
+    }
 }
