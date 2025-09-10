@@ -36,6 +36,12 @@ class UserService extends BaseService implements UserServiceInterface
         return $data;
     }
 
+    protected function afterStore($model, array $data)
+    {
+        $model->assignRole('User');
+        return $model;
+    }
+
     /**
      * Hook sebelum update user
      */
