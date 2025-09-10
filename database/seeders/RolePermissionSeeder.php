@@ -130,6 +130,11 @@ class RolePermissionSeeder extends Seeder
         ]);
 
         Permission::create([
+            'name'                  => 'Role Permission',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Role')->id,
+        ]);
+
+        Permission::create([
             'name'                  => 'Menu Access',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Menu')->id,
         ]);

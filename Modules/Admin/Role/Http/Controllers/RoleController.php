@@ -5,6 +5,7 @@ namespace Admin\Role\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Gate;
 
 use Admin\Role\Http\Requests\StoreRoleRequest;
 use Admin\Role\Http\Requests\UpdateRoleRequest;
@@ -26,6 +27,7 @@ class RoleController extends Controller
      */
     public function index()
     {
+        Gate::authorize('role.view');
         return view('role::index');
     }
 
@@ -81,6 +83,7 @@ class RoleController extends Controller
      */
     public function create()
     {
+        Gate::authorize('role.create');
         return view('role::create');
     }
 
@@ -91,6 +94,7 @@ class RoleController extends Controller
      */
     public function store(StoreRoleRequest $request)
     {
+        Gate::authorize('role.create');
         $this->service->create($request->validated());
         return redirect()->route('role.index')->with('success','Berhasil menambahkan role baru');
     }
@@ -112,6 +116,7 @@ class RoleController extends Controller
      */
     public function edit($id)
     {
+        Gate::authorize('role.update');
         $role = $this->service->find($id);
         return view('role::edit',compact('role'));
     }
@@ -124,6 +129,7 @@ class RoleController extends Controller
      */
     public function update(UpdateRoleRequest $request, $id)
     {
+        Gate::authorize('role.update');
         $this->service->update($id, $request->validated());
         return redirect()->route('role.index')->with('success','Berhasil merubah role');
     }
@@ -135,24 +141,28 @@ class RoleController extends Controller
      */
     public function destroy($id)
     {
+        Gate::authorize('role.delete');
         $this->service->delete($id);
         return redirect()->route('role.index')->with('success','Berhasil menghapus role');
     }
 
     public function permission_create($id)
     {
+        Gate::authorize('role.permission');
         $role = $this->service->find($id);
         return view('role::permission',compact('role'));
     }
 
     public function permission_data($id)
     {
+        Gate::authorize('role.permission');
         $role               = $this->service->find($id);
         return $this->service->getTreePermission($role->permissions->pluck('name')->toArray());
     }
 
     public function permission_store(Request $request, $id)
     {
+        Gate::authorize('role.permission');
         $this->service->permissions($id, $request->except(['_token','_method']));
         return redirect()->route('role.index')->with('success','Sinkronisasai Permission dengan Role');
     }
