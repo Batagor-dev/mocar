@@ -2,11 +2,13 @@
 
 namespace Admin\PermissionGroup\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Admin\PermissionGroup\Interfaces\PermissionGroupServiceInterface;
 use Admin\PermissionGroup\Services\PermissionGroupService;
 use Admin\PermissionGroup\Interfaces\PermissionGroupRepositoryInterface;
 use Admin\PermissionGroup\Repositories\PermissionGroupRepository;
+use Admin\PermissionGroup\Policies\PermissionGroupPolicy;
 
 class PermissionGroupServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,11 @@ class PermissionGroupServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(base_path("Modules/Admin/PermissionGroup/Database/Migrations"));
+
+        Gate::define('permission-group.view'    , [PermissionGroupPolicy::class, 'view']);
+        Gate::define('permission-group.create'  , [PermissionGroupPolicy::class, 'create']);
+        Gate::define('permission-group.update'  , [PermissionGroupPolicy::class, 'update']);
+        Gate::define('permission-group.delete'  , [PermissionGroupPolicy::class, 'delete']);
     }
 
     /**

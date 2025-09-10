@@ -5,6 +5,7 @@ namespace Admin\PermissionGroup\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Gate;
 
 use Admin\PermissionGroup\Http\Requests\StorePermissionGroupRequest;
 use Admin\PermissionGroup\Http\Requests\UpdatePermissionGroupRequest;
@@ -26,6 +27,7 @@ class PermissionGroupController extends Controller
      */
     public function index()
     {
+        Gate::authorize('permission-group.view');
         return view('permissiongroup::index');
     }
 
@@ -54,7 +56,8 @@ class PermissionGroupController extends Controller
                         'icon'  => 'edit',
                         'route' => safe_route('permission-group.edit', $row->uuid),
                         'title' => 'Edit Pengguna '.$row->username,
-                        'class' => 'btn-secondary'
+                        'class' => 'btn-secondary',
+                        'permission' => 'Permission Group Update',
                     ],
                 ],
                 'DELETE'=> [
@@ -62,7 +65,8 @@ class PermissionGroupController extends Controller
                         'icon'  => 'trash-2',
                         'route' => safe_route('permission-group.destroy', $row->uuid),
                         'title' => 'Hapus Pengguna '.$row->username,
-                        'class' => 'btn-danger'
+                        'class' => 'btn-danger',
+                        'permission' => 'Permission Group Delete'
                     ]
                 ]
             ]
@@ -75,6 +79,7 @@ class PermissionGroupController extends Controller
      */
     public function create()
     {
+        Gate::authorize('permission-group.create');
         return view('permissiongroup::create');
     }
 
@@ -85,6 +90,7 @@ class PermissionGroupController extends Controller
      */
     public function store(StorePermissionGroupRequest $request)
     {
+        Gate::authorize('permission-group.create');
         $this->service->create($request->validated());
         return redirect()->route('permission-group.index')->with('success','Berhasil menambahkan permission group baru');
     }
@@ -106,6 +112,7 @@ class PermissionGroupController extends Controller
      */
     public function edit($id)
     {
+        Gate::authorize('permission-group.update');
         $permissionGroup = $this->service->findWithParent($id);
         return view('permissiongroup::edit',compact('permissionGroup'));
     }
@@ -118,6 +125,7 @@ class PermissionGroupController extends Controller
      */
     public function update(UpdatePermissionGroupRequest $request, $id)
     {
+        Gate::authorize('permission-group.update');
         $this->service->update($id, $request->validated());
         return redirect()->route('permission-group.index')->with('success','Berhasil merubah permission group');
     }
@@ -129,12 +137,14 @@ class PermissionGroupController extends Controller
      */
     public function destroy($id)
     {
+        Gate::authorize('permission-group.delete');
         $this->service->delete($id);
         return redirect()->route('permission-group.index')->with('success','Berhasil menghapus permission group');
     }
 
     public function induk(Request $request)
     {
+        Gate::authorize('permission-group.view');
         return response()->json(
             $this->service->searchByName($request->input('search')),
             200
