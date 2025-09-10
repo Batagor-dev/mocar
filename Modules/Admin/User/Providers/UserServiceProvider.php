@@ -2,11 +2,13 @@
 
 namespace Admin\User\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Admin\User\Interfaces\UserServiceInterface;
 use Admin\User\Services\UserService;
 use Admin\User\Interfaces\UserRepositoryInterface;
 use Admin\User\Repositories\UserRepository;
+use Admin\User\Policies\UserPolicy;
 
 class UserServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,13 @@ class UserServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(base_path("Modules/Admin/User/Database/Migrations"));
+
+        Gate::define('user.view'    , [UserPolicy::class, 'view']);
+        Gate::define('user.create'  , [UserPolicy::class, 'create']);
+        Gate::define('user.update'  , [UserPolicy::class, 'update']);
+        Gate::define('user.delete'  , [UserPolicy::class, 'delete']);
+        Gate::define('user.status'  , [UserPolicy::class, 'status']);
+        Gate::define('user.role'    , [UserPolicy::class, 'role']);
     }
 
     /**

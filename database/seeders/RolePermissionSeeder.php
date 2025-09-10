@@ -55,12 +55,17 @@ class RolePermissionSeeder extends Seeder
         ]);
 
         Permission::create([
-            'name'                  => 'User Banned',
+            'name'                  => 'User Delete',
             'permission_group_id'   => PermissionGroup::firstWhere('name','User')->id,
         ]);
 
         Permission::create([
-            'name'                  => 'User Delete',
+            'name'                  => 'User Role',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','User')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'User Status',
             'permission_group_id'   => PermissionGroup::firstWhere('name','User')->id,
         ]);
 

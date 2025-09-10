@@ -40,7 +40,7 @@ class UserDataTable extends BaseDataTable
     {
         $cols = $this->columns;
 
-        if(auth()->user()->canAny('User Update','User Banned')){
+        if(auth()->user()->canAny('User Update','User Status','User Role','User Delete')){
             $cols[] = ['data' => 'action', 'name' => 'action', 'title' => 'Action', 'orderable' => false, 'searchable' => false,'responsivePriority' => 1];
         }
 

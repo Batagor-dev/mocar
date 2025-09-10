@@ -5,6 +5,7 @@ namespace Admin\User\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Gate;
 
 use Admin\User\Http\Requests\StoreUserRequest;
 use Admin\User\Http\Requests\UpdateUserRequest;
@@ -34,6 +35,7 @@ class UserController extends Controller
      */
     public function index()
     {
+        Gate::authorize('user.view');
         return view('user::index');
     }
 
@@ -71,13 +73,15 @@ class UserController extends Controller
                         'icon'  => 'edit',
                         'route' => safe_route('user.edit',['user' => $row->uuid]),
                         'title' => 'Edit Pengguna '.$row->username,
-                        'class' => 'btn-secondary'
+                        'class' => 'btn-secondary',
+                        'permission'    => 'User Update',
                     ],
                     [
                         'icon'  => 'box',
                         'route' => safe_route('user.role.create',['user' => $row->uuid]),
                         'title' => 'Edit Peran Pengguna '.$row->username,
-                        'class' => 'btn-info'
+                        'class' => 'btn-info',
+                        'permission' => 'User Role'
                     ]
                 ],
                 'DELETE'=> [
@@ -85,13 +89,15 @@ class UserController extends Controller
                         'icon'  => 'trash-2',
                         'route' => safe_route('user.destroy',['user' => $row->uuid]),
                         'title' => 'Hapus Pengguna '.$row->username,
-                        'class' => 'btn-danger'
+                        'class' => 'btn-danger',
+                        'permission' => 'User Delete'
                     ]
                 ],
                 'PATCH' => [
                     [
                         'route' => safe_route('user.status',['user' => $row->uuid]),
                         'title' => 'Status Pengguna '.$row->username,
+                        'permission'    => 'User Status'
                     ]
                 ]
             ]
@@ -104,6 +110,7 @@ class UserController extends Controller
      */
     public function create()
     {
+        Gate::authorize('user.create');
         return view('user::create');
     }
 
@@ -114,6 +121,7 @@ class UserController extends Controller
      */
     public function store(StoreUserRequest $request)
     {
+        Gate::authorize('user.create');
         $this->service->create($request->except(['_token']));
         return redirect()->route('user.index')->with('success','Berhasil menambahkan pengguna baru');
     }
@@ -125,6 +133,7 @@ class UserController extends Controller
      */
     public function show($id)
     {
+        Gate::authorize('user.view');
         $user = $this->service->findUserWithProfile($id);
         $action = route('user.profile',$user->uuid);
         $action_photo = route('user.photo',$user->uuid);
@@ -139,6 +148,7 @@ class UserController extends Controller
      */
     public function edit($id)
     {
+        Gate::authorize('user.update');
         $user = $this->service->find($id);
         return view('user::edit',compact('user'));
     }
@@ -151,6 +161,7 @@ class UserController extends Controller
      */
     public function update(UpdateUserRequest $request, $id)
     {
+        Gate::authorize('user.update');
         $this->service->update($id, $request->except(['_token','_method']));
         return redirect()->route('user.index')->with('success','Berhasil merubah pengguna');
     }
@@ -162,12 +173,14 @@ class UserController extends Controller
      */
     public function destroy($id)
     {
+        Gate::authorize('user.delete');
         $this->service->delete($id);
         return redirect()->route('user.index')->with('success','Berhasil menghapus pengguna');
     }
 
     public function role_create($id)
     {
+        Gate::authorize('user.role');
         $user       = $this->service->find($id);
         $userRoles  = $this->userRoleService->getRoleUuids($user);
         return view('user::role',compact('user', 'userRoles'));
@@ -175,6 +188,7 @@ class UserController extends Controller
 
     public function role_store(ChangeRoleUserRequest $request, $id)
     {
+        Gate::authorize('user.role');
         $user       = $this->service->find($id);
         $this->userRoleService->syncRoles($user, $request->validated());
         return redirect()->route('user.index')->with('success','Assign role berhasil');
@@ -182,11 +196,13 @@ class UserController extends Controller
 
     public function role_data(Request $request)
     {
+        Gate::authorize('user.role');
         return response()->json($this->service->searchRoleByName($request->except(['_token'])), 200);
     }
 
     public function profile(UpdateProfileUserRequest $request, $id)
     {
+        Gate::authorize('user.update');
         $user_id = $this->service->find($id)->id;
         $this->service->update($user_id, $request->only(['username','email']));
         $this->service->updateProfile($user_id, $request->except(['_token','username','email']));
@@ -195,18 +211,21 @@ class UserController extends Controller
 
     public function photo(UpdatePhotoProfileRequest $request, $id)
     {
+        Gate::authorize('user.update');
         $this->service->updateProfile($id, $request->validated());
         return redirect()->route('user.show',$id)->with('success','Berhasil Update Photo Profile User');
     }
 
     public function change_password(Request $request, $id)
     {
+        Gate::authorize('user.update');
         $this->service->updatePassword($id, $request->except(['_token','_method']));
         return redirect()->route('user.show',$id)->with('success','Berhasil Update Password');
     }
 
-     public function status(Request $request, $id)
+    public function status(Request $request, $id)
     {
+        Gate::authorize('user.status');
         $this->service->update($id, $request->except('_token','_method'));
         return redirect()->route('user.index')->with('success','Pengguna Berhasil di '.$request->status);
     }
