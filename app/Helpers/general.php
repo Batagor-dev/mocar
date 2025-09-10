@@ -15,3 +15,9 @@ if (! function_exists('settings')) {
         return $settings->$key ?? $default;
     }
 }
+
+if(!function_exists('profile')){
+    function profile(){
+        return app(Admin\Profile\Interfaces\ProfileServiceInterface::class)->findProfileByUser(auth()->user()->id);
+    }
+}
