@@ -10,6 +10,7 @@ use Admin\Pengaturan\Http\Requests\UpdateGeneralSettingSEORequest;
 use App\Settings\GeneralSettings;
 
 use Admin\Pengaturan\Interfaces\PengaturanServiceInterface;
+use Illuminate\Support\Facades\Gate;
 
 class PengaturanSEOController extends Controller
 {
@@ -17,9 +18,12 @@ class PengaturanSEOController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index(GeneralSettings $settings)
+    public function index(): Renderable
     {
-        return view('pengaturan::seo',compact('settings'));
+        Gate::authorize('seo.view');
+        // ambil semua setting dari repository
+        $settings = setting(); // helper → ambil SettingRepository (cached)
+        return view('pengaturan::seo', compact('settings'));
     }
 
     /**
@@ -28,9 +32,11 @@ class PengaturanSEOController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(UpdateGeneralSettingSEORequest $request, PengaturanServiceInterface $generalSettingServices, GeneralSettings $settings)
+    public function update(UpdateGeneralSettingSEORequest $request)
     {
-        $generalSettingServices->update($request, $settings);
-        return redirect()->back()->with('success', 'Settings updated!');
+        Gate::authorize('seo.create');
+        // service handle update
+        $this->service->update($request);
+        return redirect()->back()->with('success', 'SEO settings updated!');
     }
 }

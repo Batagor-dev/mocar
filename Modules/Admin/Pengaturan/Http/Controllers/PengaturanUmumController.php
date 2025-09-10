@@ -11,6 +11,7 @@ use Admin\Pengaturan\Http\Requests\UpdateGeneralSettingSEORequest;
 use App\Settings\GeneralSettings;
 
 use Admin\Pengaturan\Interfaces\PengaturanServiceInterface;
+use Illuminate\Support\Facades\Gate;
 
 class PengaturanUmumController extends Controller
 {
@@ -18,9 +19,12 @@ class PengaturanUmumController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index(GeneralSettings $settings)
+    public function index(): Renderable
     {
-        return view('pengaturan::umum',compact('settings'));
+        Gate::authorize('umum.view');
+        // ambil semua setting
+        $settings = setting(); // helper → return object dari SettingRepository
+        return view('pengaturan::umum', compact('settings'));
     }
 
     /**
@@ -31,7 +35,8 @@ class PengaturanUmumController extends Controller
      */
     public function update(UpdateGeneralSettingRequest $request, PengaturanServiceInterface $generalSettingServices, GeneralSettings $settings)
     {
-        $generalSettingServices->update($request, $settings);
+        Gate::authorize('umum.create');
+        $this->service->update($request);
         return redirect()->back()->with('success', 'Settings updated!');
     }
 }

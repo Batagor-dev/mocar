@@ -2,11 +2,13 @@
 
 namespace Admin\Pengaturan\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Admin\Pengaturan\Interfaces\PengaturanServiceInterface;
 use Admin\Pengaturan\Services\PengaturanService;
 use Admin\Pengaturan\Interfaces\PengaturanRepositoryInterface;
 use Admin\Pengaturan\Repositories\PengaturanRepository;
+use Admin\Pengaturan\Policies\PengaturanPolicy;
 
 class PengaturanServiceProvider extends ServiceProvider
 {
@@ -40,6 +42,11 @@ class PengaturanServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(base_path("Modules/Admin/Pengaturan/Database/Migrations"));
+
+        Gate::define('seo.view'    , [PengaturanPolicy::class, 'seo_view']);
+        Gate::define('seo.create'    , [PengaturanPolicy::class, 'seo_create']);
+        Gate::define('umum.view'    , [PengaturanPolicy::class, 'umum_view']);
+        Gate::define('umum.create'    , [PengaturanPolicy::class, 'umum_create']);
     }
 
     /**
