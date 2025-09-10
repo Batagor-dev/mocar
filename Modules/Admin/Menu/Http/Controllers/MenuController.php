@@ -5,6 +5,7 @@ namespace Admin\Menu\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Gate;
 
 use Admin\Menu\Http\Requests\StoreMenuRequest;
 use Admin\Menu\Http\Requests\UpdateMenuRequest;
@@ -26,6 +27,7 @@ class MenuController extends Controller
      */
     public function index()
     {
+        Gate::authorize('menu.view');
         return view('menu::index');
     }
 
@@ -75,6 +77,7 @@ class MenuController extends Controller
      */
     public function create()
     {
+        Gate::authorize('menu.create');
         return view('menu::create');
     }
 
@@ -85,6 +88,7 @@ class MenuController extends Controller
      */
     public function store(StoreMenuRequest $request)
     {
+        Gate::authorize('menu.create');
         $this->service->create($request->validated());
         return redirect()->route('menu.index')->with('success','Berhasil menambahkan menu baru');
     }
@@ -106,6 +110,7 @@ class MenuController extends Controller
      */
     public function edit($id)
     {
+        Gate::authorize('menu.update');
         $menu = $this->service->findMenuWithPermissionGroupMenuGroupMenuParent($id);
         return view('menu::edit',compact('menu'));
     }
@@ -118,6 +123,7 @@ class MenuController extends Controller
      */
     public function update(UpdateMenuRequest $request, $id)
     {
+        Gate::authorize('menu.update');
         $this->service->update($id, $request->validated());
         return redirect()->route('menu.index')->with('success','Berhasil merubah menu');
     }
@@ -129,22 +135,26 @@ class MenuController extends Controller
      */
     public function destroy($id)
     {
+        Gate::authorize('menu.update');
         $this->service->delete($id);
         return redirect()->route('menu.index')->with('success','Berhasil menghapus menu');
     }
 
     public function dataMenus(Request $request)
     {
+        Gate::authorize('menu.view');
         return response()->json($this->service->searchByName($request->except(['_token'])), 200);
     }
 
     public function dataPermissionGroups(Request $request)
     {
+        Gate::authorize('menu.view');
         return response()->json($this->service->searchPermissionGroupByName($request->except(['_token'])), 200);
     }
 
     public function dataMenuGroups(Request $request)
     {
+        Gate::authorize('menu.view');
         return response()->json($this->service->searchMenuGroupByName($request->except(['_token'])), 200);
     }
 }
