@@ -2,11 +2,13 @@
 
 namespace Admin\Permission\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Admin\Permission\Interfaces\PermissionServiceInterface;
 use Admin\Permission\Services\PermissionService;
 use Admin\Permission\Interfaces\PermissionRepositoryInterface;
 use Admin\Permission\Repositories\PermissionRepository;
+use Admin\Permission\Policies\PermissionPolicy;
 
 class PermissionServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,11 @@ class PermissionServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(base_path("Modules/Admin/Permission/Database/Migrations"));
+
+        Gate::define('permission.view'    , [PermissionPolicy::class, 'view']);
+        Gate::define('permission.create'  , [PermissionPolicy::class, 'create']);
+        Gate::define('permission.update'  , [PermissionPolicy::class, 'update']);
+        Gate::define('permission.delete'  , [PermissionPolicy::class, 'delete']);
     }
 
     /**

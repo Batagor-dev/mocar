@@ -5,6 +5,7 @@ namespace Admin\Permission\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Gate;
 
 use Admin\Permission\Http\Requests\StorePermissionRequest;
 use Admin\Permission\Http\Requests\UpdatePermissionRequest;
@@ -26,6 +27,7 @@ class PermissionController extends Controller
      */
     public function index()
     {
+        Gate::authorize('permission.view');
         return view('permission::index');
     }
 
@@ -75,6 +77,7 @@ class PermissionController extends Controller
      */
     public function create()
     {
+        Gate::authorize('permission.create');
         return view('permission::create');
     }
 
@@ -85,6 +88,7 @@ class PermissionController extends Controller
      */
     public function store(StorePermissionRequest $request)
     {
+        Gate::authorize('permission.create');
         $this->service->create($request->validated());
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
         return redirect()->route('permission.index')->with('success','Berhasil menambahkan permission baru');
@@ -107,6 +111,7 @@ class PermissionController extends Controller
      */
     public function edit($id)
     {
+        Gate::authorize('permission.update');
         $permission = $this->service->findWithParent($id);
         return view('permission::edit',compact('permission'));
     }
@@ -119,6 +124,7 @@ class PermissionController extends Controller
      */
     public function update(UpdatePermissionRequest $request, $id)
     {
+        Gate::authorize('permission.update');
         $this->service->update($id, $request->validated());
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
         return redirect()->route('permission.index')->with('success','Berhasil merubah permission');
@@ -131,6 +137,7 @@ class PermissionController extends Controller
      */
     public function destroy($id)
     {
+        Gate::authorize('permission.delete');
         $this->service->delete($id);
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
         return redirect()->route('permission.index')->with('success','Berhasil menghapus permission');
@@ -138,6 +145,7 @@ class PermissionController extends Controller
 
     public function induk(Request $request)
     {
+        Gate::authorize('permission.view');
         return response()->json(
             $this->service->getPermissionGroups($request->except(['_token'])),
             200
