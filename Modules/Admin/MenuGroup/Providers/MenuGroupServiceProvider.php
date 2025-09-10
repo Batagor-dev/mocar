@@ -2,11 +2,13 @@
 
 namespace Admin\MenuGroup\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Admin\MenuGroup\Interfaces\MenuGroupServiceInterface;
 use Admin\MenuGroup\Services\MenuGroupService;
 use Admin\MenuGroup\Interfaces\MenuGroupRepositoryInterface;
 use Admin\MenuGroup\Repositories\MenuGroupRepository;
+use Admin\MenuGroup\Policies\MenuGroupPolicy;
 
 class MenuGroupServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,11 @@ class MenuGroupServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->registerViews();
         $this->loadMigrationsFrom(base_path("Modules/Admin/MenuGroup/Database/Migrations"));
+
+        Gate::define('menu-group.view'    , [MenuGroupPolicy::class, 'view']);
+        Gate::define('menu-group.create'  , [MenuGroupPolicy::class, 'create']);
+        Gate::define('menu-group.update'  , [MenuGroupPolicy::class, 'update']);
+        Gate::define('menu-group.delete'  , [MenuGroupPolicy::class, 'delete']);
     }
 
     /**

@@ -5,6 +5,7 @@ namespace Admin\MenuGroup\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Gate;
 
 use Admin\MenuGroup\Http\Requests\StoreMenuGroupRequest;
 use Admin\MenuGroup\Http\Requests\UpdateMenuGroupRequest;
@@ -25,6 +26,7 @@ class MenuGroupController extends Controller
      */
     public function index()
     {
+        Gate::authorize('menu-group.view');
         return view('menugroup::index');
     }
 
@@ -74,6 +76,7 @@ class MenuGroupController extends Controller
      */
     public function create()
     {
+        Gate::authorize('menu-group.create');
         return view('menugroup::create');
     }
 
@@ -84,6 +87,7 @@ class MenuGroupController extends Controller
      */
     public function store(StoreMenuGroupRequest $request)
     {
+        Gate::authorize('menu-group.create');
         $this->service->create($request->validated());
         return redirect()->route('menu-group.index')->with('success','Berhasil menambahkan menu group baru');
     }
@@ -105,6 +109,7 @@ class MenuGroupController extends Controller
      */
     public function edit($id)
     {
+        Gate::authorize('menu-group.update');
         $menuGroup = $this->service->find($id);
         return view('menugroup::edit',compact('menuGroup'));
     }
@@ -117,6 +122,7 @@ class MenuGroupController extends Controller
      */
     public function update(UpdateMenuGroupRequest $request, $id)
     {
+        Gate::authorize('menu-group.update');
         $this->service->update($id, $request->validated());
         return redirect()->route('menu-group.index')->with('success','Berhasil merubah menu group');
     }
@@ -128,6 +134,7 @@ class MenuGroupController extends Controller
      */
     public function destroy($id)
     {
+        Gate::authorize('menu-group.delete');
         $this->service->delete($id);
         return redirect()->route('menu-group.index')->with('success','Berhasil menghapus menu group');
     }
