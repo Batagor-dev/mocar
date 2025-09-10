@@ -1,19 +1,11 @@
 <?php
 
-use Modules\User\Interfaces\UserServiceInterface;
-use Modules\Permission\Interfaces\PermissionServiceInterface;
-use Modules\PermissionGroup\Interfaces\PermissionGroupServiceInterface;
-use Modules\Role\Interfaces\RoleServiceInterface;
-use Modules\MenuGroup\Interfaces\MenuGroupServiceInterface;
-use Modules\Menu\Interfaces\MenuServiceInterface;
-use App\Models\Banner;
-use App\Models\Merek;
-use App\Models\Type;
-use App\Models\Car;
-
-use Modules\Blog\Interfaces\ArticleCategoryServiceInterface;
-use Modules\Blog\Interfaces\ArticleTagServiceInterface;
-use Modules\Blog\Interfaces\ArticleServiceInterface;
+use Admin\User\Interfaces\UserServiceInterface;
+use Admin\Permission\Interfaces\PermissionServiceInterface;
+use Admin\PermissionGroup\Interfaces\PermissionGroupServiceInterface;
+use Admin\Role\Interfaces\RoleServiceInterface;
+use Admin\MenuGroup\Interfaces\MenuGroupServiceInterface;
+use Admin\Menu\Interfaces\MenuServiceInterface;
 
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;

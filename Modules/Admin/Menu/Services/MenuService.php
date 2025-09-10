@@ -64,24 +64,36 @@ class MenuService extends BaseService implements MenuServiceInterface
 
     public function searchByName(array $filters = [])
     {
+        $data = [];
         foreach($filters as $key => $val){
             if (is_null($val) || $val === '') {
                 continue; // skip kalau null/empty
             }
             switch($key){
                 case'ids':
-                    $filters = [['uuid', 'in', $filters[$key]]];
+                    $data[] = ['uuid', 'in', $filters[$key]];
                     break;
                 case'search':
-                    $filters = [['nama','like',"%{$val}%"]];
+                    $data[] = ['nama','like',"%{$val}%"];
+                    break;
+                case'group' :
+                    $menu_group_id = $this->menuGroupService->find($val)->id;
+                    $data[] = ['menu_group_id','=',$menu_group_id];
+                    break;
+                case'parent' :
+                    if($filters[$key] == true){
+                        $data[] = ['route','is_null'];
+                    }else{
+                        $data[] = ['route','is_not_null'];
+                    }
                     break;
                 default:
-                    $filters = [['nama','is_null']];
+                    $data[] = ['nama','is_null'];
                     break;
             }
         }
 
-        return $this->repository->all($filters)
+        return $this->repository->all($data)
             ->map(fn($item) => [
                 'id'   => $item->uuid,
                 'text' => $item->nama,
