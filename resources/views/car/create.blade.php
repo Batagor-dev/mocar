@@ -95,12 +95,15 @@
                     </div>
 
                     {{-- Keywords --}}
+
+                    {{-- Keywords --}}
                     <div class="mb-3">
                         <label for="keywords" class="form-label">Keywords <span class="text-danger">*</span></label>
                         <input type="text" name="keywords" id="keywords" class="form-control"
-                               value="{{ old('keywords') }}" required>
+                            value="{{ old('keywords', $car_data->keywords ?? '') }}" required>
                         @error('keywords') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
+
 
                     {{-- Excerpt --}}
                     <div class="mb-3">
@@ -238,7 +241,33 @@ $(document).ready(function () {
         $('#description').val(quill.root.innerHTML);
     });
 
-    
+    var input = document.querySelector('#keywords');
+
+    // Ambil value lama, kalau ada, ubah jadi array string
+    var existingKeywords = @json(old('keywords', $car_data->keywords ?? []));
+    if (typeof existingKeywords === 'string') {
+        try {
+            existingKeywords = JSON.parse(existingKeywords);
+        } catch(e){
+            existingKeywords = existingKeywords.split(','); // fallback
+        }
+    }
+
+    var tagify = new Tagify(input, {
+        whitelist: [], // bisa tambahkan predefined tags
+        enforceWhitelist: false,
+        delimiters: ",",
+        dropdown: { enabled: 0 }
+    });
+
+    // set initial tags
+    tagify.addTags(existingKeywords);
+
+    // sync ke value input saat submit (JSON string)
+    document.querySelector('#carForm').addEventListener('submit', function() {
+        input.value = JSON.stringify(tagify.value.map(item => item.value));
+    });
+
 });
 </script>
 @endpush

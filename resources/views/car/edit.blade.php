@@ -18,7 +18,7 @@
                     @csrf
                     @method('PUT')
 
-                    {{-- Nama Mobil --}}
+                    {{-- Name --}}
                     <div class="mb-3">
                         <label for="name" class="form-label">Nama Mobil <span class="text-danger">*</span></label>
                         <input type="text" name="name" id="name" maxlength="50"
@@ -27,7 +27,7 @@
                         @error('name') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
 
-                    {{-- Phone / WA --}}
+                    {{-- Phone --}}
                     <div class="mb-3">
                         <label for="phone" class="form-label">Nomor WhatsApp</label>
                         <input type="text" name="phone" id="phone" maxlength="15"
@@ -72,13 +72,13 @@
                                value="{{ old('tahun', $car_data->tahun) }}" placeholder="2023" required>
                         @error('tahun') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
-
+                    
                     {{-- Harga --}}
                     <div class="mb-3">
                         <label for="price" class="form-label">Harga Mobil <span class="text-danger">*</span></label>
                         <input type="text" name="price" id="price"
                             class="form-control @error('price') is-invalid @enderror"
-                            value="{{ old('price', number_format($car_data->price,0,',','.')) }}"
+                            value="{{ old('price', number_format($car_data->price, 0, ',', '.')) }}"
                             placeholder="250.000.000" required>
                         @error('price') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
@@ -86,7 +86,8 @@
                     {{-- Description --}}
                     <div class="mb-3">
                         <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                        <div id="editor" style="height: 200px; border:1px solid #ced4da; border-radius: .375rem;"></div>
+                        <div id="editor" style="height: 200px; border:1px solid #ced4da; border-radius: .375rem;">
+                        </div>
                         <input type="hidden" name="description" id="description" value="{{ old('description', $car_data->description) }}">
                         @error('description') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
@@ -95,7 +96,7 @@
                     <div class="mb-3">
                         <label for="keywords" class="form-label">Keywords <span class="text-danger">*</span></label>
                         <input type="text" name="keywords" id="keywords" class="form-control"
-                               value="{{ old('keywords', $car_data->keywords) }}" required>
+                            value="{{ old('keywords', $car_data->keywords ?? '') }}" required>
                         @error('keywords') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
 
@@ -112,7 +113,9 @@
                     <div class="mb-3">
                         <label class="form-label">Foto Mobil <span class="text-danger">*</span></label>
                         <div class="dropzone" id="car-dropzone"></div>
-                        @error('images') <div class="text-danger small">{{ $message }}</div> @enderror
+                        @error('images') 
+                        <div class="text-danger small">{{ $message }}</div> 
+                        @enderror
                     </div>
 
                     <div class="d-flex justify-content-end gap-2">
@@ -126,19 +129,20 @@
 </div>
 @endsection
 
-@push('plugin_styles')
+@push('styles')
 <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+@endpush
+
+@push('plugin_styles')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css"/>
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="{{ assetx('cdn','https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css') }}" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 @endpush
 
 @push('plugin_scripts')
-<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="{{ assetx('cdn','https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
-
 <script>
 Dropzone.autoDiscover = false;
 
@@ -147,7 +151,7 @@ const existingImages = @json($car_data->images ? json_decode($car_data->images, 
 const carDropzone = new Dropzone("#car-dropzone", {
     url: "{{ route('car.upload') }}",
     maxFiles: 7,
-    maxFilesize: 2,
+    maxFilesize: 2, // MB
     acceptedFiles: 'image/*',
     addRemoveLinks: true,
     headers: { 'X-CSRF-TOKEN': "{{ csrf_token() }}" },
@@ -159,10 +163,11 @@ const carDropzone = new Dropzone("#car-dropzone", {
             dz.emit("thumbnail", mockFile, "{{ asset('storage') }}/" + img['medium']);
             dz.emit("complete", mockFile);
 
+            // buat hidden input
             let input = document.createElement('input');
             input.type = 'hidden';
             input.name = 'images[]';
-            input.value = img['large'];
+            input.value = img['large']; // simpan path original/large
             document.querySelector('#carForm').appendChild(input);
             mockFile._input = input;
         });
@@ -177,39 +182,68 @@ const carDropzone = new Dropzone("#car-dropzone", {
     },
     removedfile: function(file) {
         if (file._input) file._input.remove();
-        if (file.previewElement && file.previewElement.parentNode) file.previewElement.parentNode.removeChild(file.previewElement);
+        let preview = file.previewElement;
+        if (preview != null && preview.parentNode != null) preview.parentNode.removeChild(preview);
     }
 });
 </script>
 @endpush
 
 @push('scripts')
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<script src="{{ assetx('component','js/select2.js') }}"></script>
 <script>
 $(document).ready(function () {
-    // Select2
     $('.select2').select2({ placeholder: '-- pilih --', allowClear: true, width: '100%' });
 
-    // Format harga otomatis
-    $('#price').on('input', function() {
-        let value = this.value.replace(/\D/g, '');
-        this.value = value ? new Intl.NumberFormat('id-ID').format(value) : '';
+    // Auto format ribuan dengan titik
+    document.getElementById('price').addEventListener('input', function () {
+        let value = this.value.replace(/\D/g, ""); // hanya angka
+        if (value) {
+            this.value = new Intl.NumberFormat('id-ID').format(value);
+        } else {
+            this.value = "";
+        }
     });
 
-    // Quill Editor
     var quill = new Quill('#editor', {
         theme: 'snow',
-        placeholder: 'Masukkan deskripsi mobil...',
-        modules: { toolbar: [['bold','italic','underline','strike'],['link','image'],[{ 'list':'ordered'},{ 'list':'bullet'}],['clean']] }
+        placeholder: 'Write recipe description here...',
+        modules: { toolbar: [[{ 'header': [1, 2, 3, false] }], ['bold','italic','underline','strike'], [{ 'list': 'ordered'}, {'list':'bullet'}], ['link','image'], ['clean']] }
     });
-    let initialContent = @json(old('description', $car_data->description ?? ''));
-    if(initialContent) quill.clipboard.dangerouslyPasteHTML(initialContent);
-    quill.on('text-change', function() { $('#description').val(quill.root.innerHTML); });
 
-    // Tagify
-    var keywordsInput = document.querySelector('#keywords');
-    var tagify = new Tagify(keywordsInput);
-    @php $oldKeywords = old('keywords', $car_data->keywords ?? ''); @endphp
-    tagify.addTags(@json(explode(',', $oldKeywords)));
+    // Set initial content
+    let initialContent = @json(old('description', $car_data->description ?? ''));
+    if (initialContent) quill.clipboard.dangerouslyPasteHTML(initialContent);
+
+    quill.on('text-change', function () { $('#description').val(quill.root.innerHTML); });
+
+    var input = document.querySelector('#keywords');
+
+    // Ambil value lama, kalau ada, ubah jadi array string
+    var existingKeywords = @json(old('keywords', $car_data->keywords ?? []));
+    if (typeof existingKeywords === 'string') {
+        try {
+            existingKeywords = JSON.parse(existingKeywords);
+        } catch(e){
+            existingKeywords = existingKeywords.split(','); // fallback
+        }
+    }
+
+    var tagify = new Tagify(input, {
+        whitelist: [], // bisa tambahkan predefined tags
+        enforceWhitelist: false,
+        delimiters: ",",
+        dropdown: { enabled: 0 }
+    });
+
+    // set initial tags
+    tagify.addTags(existingKeywords);
+
+    // sync ke value input saat submit (JSON string)
+    document.querySelector('#carForm').addEventListener('submit', function() {
+        input.value = JSON.stringify(tagify.value.map(item => item.value));
+    });
 });
 </script>
 @endpush

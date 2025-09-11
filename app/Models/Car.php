@@ -31,6 +31,7 @@ class Car extends Model
 
     protected $casts = [
         'images' => 'array', // otomatis cast JSON ke array
+        'keywords' => 'array',
         'tahun' => 'integer',
     ];
     

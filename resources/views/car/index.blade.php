@@ -61,7 +61,7 @@
                                 <td>{{ $item->type->name ?? '-' }}</td>
                                 <td>{{ $item->tahun }}</td>
                                 <td>Rp {{ number_format($item->price, 0, ',', '.') }}</td>
-                                <td>{{ $item->keywords }}</td>
+                                <td>{{ is_array($item->keywords) ? implode(', ', $item->keywords) : $item->keywords }}</td>
                                 <td>{{ $item->excerpt }}</td>
                                 <td>{{ $item->author->username ?? '-' }}</td>
                                 <td>
