@@ -33,12 +33,40 @@ class CarController extends Controller
             $file = $request->file('file');
             $filename = uniqid() . '.' . $file->getClientOriginalExtension();
 
-            // hanya simpan original (sementara)
+            // simpan sementara di original
             $path = $file->storeAs('uploads/cars/original', $filename, 'public');
 
             return response()->json(['path' => $path]);
         }
         return response()->json(['error' => 'No file uploaded'], 400);
+    }
+
+    private function processImage($filePath, $filename)
+    {
+        // ukuran target fix
+        $largeWidth = 1920; $largeHeight = 1080;
+        $mediumWidth = 1440; $mediumHeight = 810;
+        $smallWidth = 576;  $smallHeight = 324;
+
+        $paths = [
+            'small'  => "uploads/cars/small/{$filename}",
+            'medium' => "uploads/cars/medium/{$filename}",
+            'large'  => "uploads/cars/large/{$filename}",
+        ];
+
+        // Large (1920x1080 fix)
+        $img = Image::make($filePath)->fit($largeWidth, $largeHeight);
+        Storage::disk('public')->put($paths['large'], (string) $img->encode('jpg', 90));
+
+        // Medium (1440x810 fix)
+        $img = Image::make($filePath)->fit($mediumWidth, $mediumHeight);
+        Storage::disk('public')->put($paths['medium'], (string) $img->encode('jpg', 90));
+
+        // Small (576x324 fix)
+        $img = Image::make($filePath)->fit($smallWidth, $smallHeight);
+        Storage::disk('public')->put($paths['small'], (string) $img->encode('jpg', 90));
+
+        return $paths;
     }
 
     public function store(StoreCarRequest $request)
@@ -50,37 +78,14 @@ class CarController extends Controller
 
         foreach ($request->images as $originalPath) {
             $filePath = storage_path('app/public/' . $originalPath);
-            $filename = basename($filePath);
 
-            // Ukuran
-            $largeWidth = 1920;
-            $largeHeight = 1080;
-            $mediumWidth = intval($largeWidth * 0.75);  // 1440
-            $mediumHeight = intval($largeHeight * 0.75); // 810
-            $smallWidth = intval($largeWidth * 0.3);     // 576
-            $smallHeight = intval($largeHeight * 0.3);   // 324
+            // selalu pakai nama unik .jpg
+            $filename = uniqid() . '.jpg';
 
-            $paths = [
-                'small'  => "uploads/cars/small/{$filename}",
-                'medium' => "uploads/cars/medium/{$filename}",
-                'large'  => "uploads/cars/large/{$filename}",
-            ];
-
-            // Large 1920x1080
-            $img = Image::make($filePath)->fit($largeWidth, $largeHeight);
-            Storage::disk('public')->put($paths['large'], (string) $img->encode('jpg', 90));
-
-            // Medium 75% dari large
-            $img = Image::make($filePath)->fit($mediumWidth, $mediumHeight);
-            Storage::disk('public')->put($paths['medium'], (string) $img->encode('jpg', 90));
-
-            // Small 30% dari large
-            $img = Image::make($filePath)->fit($smallWidth, $smallHeight);
-            Storage::disk('public')->put($paths['small'], (string) $img->encode('jpg', 90));
-
+            $paths = $this->processImage($filePath, $filename);
             $finalImages[] = $paths;
 
-            // Hapus file original sementara
+            // hapus original
             Storage::disk('public')->delete($originalPath);
         }
 
@@ -107,44 +112,31 @@ class CarController extends Controller
 
         $finalImages = [];
 
-        if($request->has('images')) {
-            foreach ($request->images as $originalPath) {
-                $filePath = storage_path('app/public/' . $originalPath);
-                $filename = basename($filePath);
+        if ($request->has('images')) {
+            foreach ($request->images as $path) {
+                if (str_starts_with($path, 'uploads/cars/original')) {
+                    // === GAMBAR BARU ===
+                    $filePath = storage_path('app/public/' . $path);
+                    $filename = uniqid() . '.jpg';
 
-                // Ukuran
-                $largeWidth = 1920;
-                $largeHeight = 1080;
-                $mediumWidth = intval($largeWidth * 0.75);
-                $mediumHeight = intval($largeHeight * 0.75);
-                $smallWidth = intval($largeWidth * 0.3);
-                $smallHeight = intval($largeHeight * 0.3);
+                    $paths = $this->processImage($filePath, $filename);
+                    $finalImages[] = $paths;
 
-                $paths = [
-                    'small'  => "uploads/cars/small/{$filename}",
-                    'medium' => "uploads/cars/medium/{$filename}",
-                    'large'  => "uploads/cars/large/{$filename}",
-                ];
+                    Storage::disk('public')->delete($path);
 
-                // Large
-                $img = Image::make($filePath)->fit($largeWidth, $largeHeight);
-                Storage::disk('public')->put($paths['large'], (string) $img->encode('jpg', 90));
-
-                // Medium
-                $img = Image::make($filePath)->fit($mediumWidth, $mediumHeight);
-                Storage::disk('public')->put($paths['medium'], (string) $img->encode('jpg', 90));
-
-                // Small
-                $img = Image::make($filePath)->fit($smallWidth, $smallHeight);
-                Storage::disk('public')->put($paths['small'], (string) $img->encode('jpg', 90));
-
-                $finalImages[] = $paths;
-
-                Storage::disk('public')->delete($originalPath);
+                } else {
+                    // === GAMBAR LAMA ===
+                    $existing = json_decode($car->images, true) ?? [];
+                    $found = collect($existing)->first(function ($item) use ($path) {
+                        return in_array($path, $item);
+                    });
+                    if ($found) {
+                        $finalImages[] = $found;
+                    }
+                }
             }
         }
 
-        // Jika tidak ada images baru, tetap gunakan existing (sudah di Dropzone)
         $data['images'] = json_encode($finalImages ?: json_decode($car->images, true));
 
         $car->update($data);

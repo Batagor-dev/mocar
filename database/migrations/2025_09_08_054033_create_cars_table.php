@@ -20,6 +20,7 @@ return new class extends Migration
             $table->foreignId('merek_id')->constrained('mereks')->cascadeOnDelete(); 
             $table->foreignId('type_id')->constrained('types')->cascadeOnDelete(); 
             $table->year('tahun');
+            $table->decimal('price', 15, 2);
             $table->text('description');
             $table->json('images')->nullable();
             $table->text('keywords');

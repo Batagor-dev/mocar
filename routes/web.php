@@ -17,9 +17,9 @@ use Illuminate\Support\Facades\Route;
 //     return view('welcome');
 // })->name('home');
 
-Route::get('/', [App\Http\Controllers\FrontController::class, 'home'])->name('home');
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-Route::get('/car-detail', [App\Http\Controllers\FrontController::class, 'carDetail'])->name('car-detail');
+Route::get('/car/{slug}', [App\Http\Controllers\HomeController::class, 'carDetail'])->name('car.detail');
 
 Route::get('/blog', [App\Http\Controllers\FrontController::class, 'blog'])->name('blog');
 Route::get('/blog-detail', [App\Http\Controllers\FrontController::class, 'blogDetail'])->name('blog-detail');

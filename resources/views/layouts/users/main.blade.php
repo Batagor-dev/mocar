@@ -21,7 +21,9 @@
     <link rel="stylesheet" href="{{ assetx('frontend', 'css/jquery-ui.min.css')}}" type="text/css">
     <link rel="stylesheet" href="{{ assetx('frontend', 'css/owl.carousel.min.css')}}" type="text/css">
     <link rel="stylesheet" href="{{ assetx('frontend', 'css/slicknav.min.css')}}" type="text/css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="{{ assetx('frontend' ,'css/style.css')}}" type="text/css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/venobox@2.0.7/dist/venobox.min.css" />
 </head>
 
 <body>
@@ -41,7 +43,9 @@
     <script src="{{ assetx('frontend', 'js/mixitup.min.js')}}"></script>
     <script src="{{ assetx('frontend', 'js/jquery.slicknav.js')}}"></script>
     <script src="{{ assetx('frontend', 'js/owl.carousel.min.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="{{ assetx('frontend', 'js/main.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/venobox@2.0.7/dist/venobox.min.js"></script>
 </body>
 
 </html>

@@ -1,25 +1,36 @@
 @extends('layouts.users.main')
 @section('content')
+
     <!-- Hero Section Begin -->
-    <section class="hero spad set-bg" data-setbg="{{assetx('frontend','img/hero-bg.jpg')}}">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7">
-                    <div class="hero__text">
-                        <div class="hero__text__title">
-                            <span>FIND YOUR DREAM CAR</span>
-                            <h2>Porsche Cayenne S</h2>
+    <section class="hero p-0 m-0">
+        {{-- Jika banner lebih dari 1, pakai Swiper --}}
+        @if($banners->count() > 1)
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    @foreach($banners as $banner)
+                        <div class="swiper-slide">
+                            <a href="https://wa.me/{{ $banner->phone }}" target="_blank">
+                                <img src="{{ asset('storage/'.$banner->photo) }}" 
+                                    class="hero-img" 
+                                    alt="Banner {{ $loop->iteration }}">
+                            </a>
                         </div>
-                        <div class="hero__text__price">
-                            <div class="car-model">Model 2019</div>
-                            <h2>$399<span>/Month</span></h2>
-                        </div>
-                        <a href="#" class="primary-btn"><img src="{{ assetx('fronten', 'img/wheel.png')}}" alt=""> Test Drive</a>
-                        <a href="#" class="primary-btn more-btn">Learn More</a>
-                    </div>
+                    @endforeach
                 </div>
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
             </div>
-        </div>
+            {{-- Kalau cuma 1 --}}
+            @elseif($banners->count() === 1)
+                <a href="https://wa.me/{{ $banner->phone }}?text=Halo,%20saya%20tertarik%20dengan%20mobil%20{{ urlencode($car->name) }}" target="_blank">
+                    <img src="{{ asset('storage/'.$banners->first()->photo) }}" 
+                        class="hero-img" 
+                        alt="Banner">
+                </a>
+            @endif
     </section>
     <!-- Hero Section End -->
 
@@ -27,334 +38,219 @@
     <section class="car spad">
         <div class="container">
             <div class="row">
+                {{-- Sidebar Filter --}}
                 <div class="col-lg-3">
                     <div class="car__sidebar">
+                        {{-- Search --}}
                         <div class="car__search">
                             <h5>Car Search</h5>
-                            <form action="#">
-                                <input type="text" placeholder="Search...">
+                            <form action="{{ route('home') }}" method="GET">
+                                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search...">
                                 <button type="submit"><i class="fa fa-search"></i></button>
                             </form>
                         </div>
-                        <div class="car__filter">
+
+                        {{-- Filter --}}
+                        <div class="car__filter mt-4">
                             <h5>Car Filter</h5>
-                            <form action="#">
-                                <select>
-                                    <option data-display="Brand">Select Brand</option>
-                                    <option value="">Acura</option>
-                                    <option value="">Audi</option>
-                                    <option value="">Bentley</option>
-                                    <<option value="">BMW</option>
-                                    <option value="">Bugatti</option>
+                            <form action="{{ route('home') }}" method="GET">
+                                <select name="merek_id">
+                                    <option value="">Select Brand</option>
+                                    @foreach($mereks as $merek)
+                                        <option value="{{ $merek->id }}" {{ request('merek_id') == $merek->id ? 'selected' : '' }}>
+                                            {{ $merek->name }}
+                                        </option>
+                                    @endforeach
                                 </select>
-                                <select>
-                                    <option data-display="Model">Select Model</option>
-                                    <option value="">Q3</option>
-                                    <option value="">A4 </option>
-                                    <option value="">AVENTADOR</option>
+
+                                <select name="type_id">
+                                    <option value="">Select Type</option>
+                                    @foreach($types as $type)
+                                        <option value="{{ $type->id }}" {{ request('type_id') == $type->id ? 'selected' : '' }}>
+                                            {{ $type->name }}
+                                        </option>
+                                    @endforeach
                                 </select>
-                                <select>
-                                    <option value="">Body Style</option>
-                                    <option value="">Option 1</option>
-                                    <option value="">Option 2</option>
+
+                                <select name="tahun">
+                                    <option value="">Select Year</option>
+                                    @foreach($years as $year)
+                                        <option value="{{ $year }}" {{ request('tahun') == $year ? 'selected' : '' }}>
+                                            {{ $year }}
+                                        </option>
+                                    @endforeach
                                 </select>
-                                <select>
-                                    <option value="">Condition</option>
-                                    <option value="">First Hand</option>
-                                    <option value="">Second Hand</option>
-                                </select>
-                                <select>
-                                    <option value="">Transmisson</option>
-                                    <option value="">Bluetooth</option>
-                                    <option value="">WiFi</option>
-                                </select>
-                                <select>
-                                    <option value="">Mileage</option>
-                                    <option value="">27</option>
-                                    <option value="">20</option>
-                                    <option value="">15</option>
-                                    <option value="">10</option>
-                                </select>
-                                <select>
-                                    <option value="">Engine</option>
-                                    <option value="">BS3</option>
-                                    <option value="">BS4</option>
-                                    <option value="">BS5</option>
-                                    <option value="">BS6</option>
-                                </select>
-                                <select>
-                                    <option value="">Colors</option>
-                                    <option value="">Red</option>
-                                    <option value="">Blue</option>
-                                    <option value="">Black</option>
-                                    <option value="">Yellow</option>
-                                </select>
-                                
-                                
+
+                                <div class="d-flex justify-content-between gap-2 mt-3">
+                                    <button type="submit" class="site-btn flex-fill text-center py-1 px-2">
+                                        <i class="fa fa-filter me-1"></i> Filter
+                                    </button>
+                                    <a href="{{ route('home') }}" 
+                                    class="site-btn bg-light text-dark border flex-fill text-center py-1 px-2 d-flex align-items-center justify-content-center">
+                                        <i class="fa fa-undo me-2"></i> Reset
+                                    </a>
+                                </div>
                             </form>
                         </div>
                     </div>
                 </div>
+
+                {{-- Content --}}
                 <div class="col-lg-9">
-                    <div class="car__filter__option">
+                    {{-- Filter Option Top --}}
+                    <div class="car__filter__option mb-3">
                         <div class="row">
                             <div class="col-lg-6 col-md-6">
-                                <div class="car__filter__option__item">
+                                <div class="car__filter__option__item d-flex align-items-center gap-2">
                                     <h6>Show On Page</h6>
-                                    <select>
-                                        <option value="">15 Car</option>
-                                        <option value="">30 Car</option>
-                                        <option value="">50 Car</option>
-                                    </select>
+                                    <form action="{{ route('home') }}" method="GET" id="per-page-form">
+                                        {{-- Keep filter values --}}
+                                        <input type="hidden" name="search" value="{{ request('search') }}">
+                                        <input type="hidden" name="merek_id" value="{{ request('merek_id') }}">
+                                        <input type="hidden" name="type_id" value="{{ request('type_id') }}">
+                                        <input type="hidden" name="tahun" value="{{ request('tahun') }}">
+
+                                        <select name="per_page" onchange="document.getElementById('per-page-form').submit()">
+                                            <option value="15" {{ request('per_page') == 15 ? 'selected' : '' }}>15 Car</option>
+                                            <option value="30" {{ request('per_page') == 30 ? 'selected' : '' }}>30 Car</option>
+                                            <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50 Car</option>
+                                        </select>
+                                    </form>
                                 </div>
                             </div>
                             <div class="col-lg-6 col-md-6">
                                 <div class="car__filter__option__item car__filter__option__item--right">
                                     <h6>Sort By</h6>
                                     <select>
-                                        <option value="">Price: Highest Fist</option>
-                                        <option value="">Price: Lowest Fist</option>
+                                        <option value="">Price: Highest First</option>
+                                        <option value="">Price: Lowest First</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    {{-- Car List --}}
                     <div class="row">
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-1.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-6.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-3.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2016</div>
-                                        <h5><a href="{{route('car-detail')}}">Porsche cayenne turbo s</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
+                        @forelse($cars as $car)
+                            <div class="col-lg-4 col-md-6 mb-4">
+                                <div class="car__item">
+                                    <div class="swiper carSwiper">
+                                        <div class="swiper-wrapper">
+                                            @foreach(json_decode($car->images, true) as $image)
+                                                <div class="swiper-slide">
+                                                    <a class="venobox" 
+                                                    data-gall="car-gallery-{{ $car->id }}" 
+                                                    href="{{ asset('storage/'.$image['medium']) }}">
+                                                        <img src="{{ asset('storage/'.$image['medium']) }}" 
+                                                            alt="{{ $car->name }}" 
+                                                            class="w-100 rounded">
+                                                    </a>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        <div class="swiper-pagination"></div>
                                     </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option">For Rent</span>
-                                        <h6>$218<span>/Month</span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-2.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-6.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-4.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2020</div>
-                                        <h5><a href="#">Toyota camry asv50l-jeteku</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option sale">For Sale</span>
-                                        <h6>$73,900</h6>
+
+                                    <div class="car__item__text mt-3">
+                                        <div class="car__item__text__inner">
+                                            <div class="label-date">{{ $car->tahun }}</div>
+                                            <h5>{{ $car->name }}</h5>
+                                            <div class="car-price">
+                                                Rp {{ number_format($car->price, 0, ',', '.') }}
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2 mt-auto">
+                                            <a href="{{ route('car.detail', $car->slug) }}"
+                                            class="btn btn-outline-info btn-sm flex-fill rounded-pill text-center">
+                                                Detail
+                                            </a>
+                                            <a href="https://wa.me/{{ $car->phone }}?text=Saya%20tertarik%20dengan%20mobil%20{{ urlencode($car->name) }}"
+                                            class="btn btn-success btn-sm flex-fill rounded-pill text-center" target="_blank">
+                                                Hubungi
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-3.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-6.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-5.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2017</div>
-                                        <h5><a href="#">Bmw s1000rr 2019 m</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option">For Rent</span>
-                                        <h6>$299<span>/Month</span></h6>
-                                    </div>
-                                </div>
+                        @empty
+                            <div class="col-12 text-center">
+                                <p>No cars found.</p>
                             </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-5.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-7.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-2.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2018</div>
-                                        <h5><a href="#">Audi q8 2020</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option">For Rent</span>
-                                        <h6>$319<span>/Month</span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-6.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-3.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-1.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2016</div>
-                                        <h5><a href="#">Mustang shelby gt500</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option sale">For Sale</span>
-                                        <h6>$730,900</h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-4.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-2.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-1.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2019</div>
-                                        <h5><a href="#">Lamborghini huracan evo</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option">For Rent</span>
-                                        <h6>$319<span>/Month</span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-7.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-2.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-4.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-1.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2020</div>
-                                        <h5><a href="#">Lamborghini huracan evo</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option sale">For Sale</span>
-                                        <h6>$120,000</h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-3.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-5.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-2.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2017</div>
-                                        <h5><a href="#">Porsche cayenne turbo s</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option">For Rent</span>
-                                        <h6>$319<span>/Month</span></h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="car__item">
-                                <div class="car__item__pic__slider owl-carousel">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-8.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-3.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-5.jpg')}}" alt="">
-                                    <img src="{{ assetx('frontend', 'img/cars/car-2.jpg')}}" alt="">
-                                </div>
-                                <div class="car__item__text">
-                                    <div class="car__item__text__inner">
-                                        <div class="label-date">2020</div>
-                                        <h5><a href="#">Toyota camry asv50l-jeteku</a></h5>
-                                        <ul>
-                                            <li><span>35,000</span> mi</li>
-                                            <li>Auto</li>
-                                            <li><span>700</span> hp</li>
-                                        </ul>
-                                    </div>
-                                    <div class="car__item__price">
-                                        <span class="car-option sale">For sale</span>
-                                        <h6>$73,900</h6>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        @endforelse
                     </div>
-                    <div class="pagination__option">
-                        <a href="#" class="active">1</a>
-                        <a href="#">2</a>
-                        <a href="#">3</a>
-                        <a href="#"><span class="arrow_carrot-2right"></span></a>
+
+                    {{-- Pagination --}}
+                    <div class="pagination__option mt-4">
+                        {{ $cars->links() }}
                     </div>
                 </div>
             </div>
         </div>
     </section>
     <!-- Car Section End -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            if (document.querySelector('.mySwiper')) {
+                new Swiper(".mySwiper", {
+                    loop: true,
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false,
+                    },
+                    pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev",
+                    },
+                });
+            }
+
+             // Swiper untuk tiap mobil
+            document.querySelectorAll('.carSwiper').forEach((el) => {
+                new Swiper(el, {
+                    loop: true,
+                    autoplay: {
+                        delay: 3000, // 3 detik per slide
+                        disableOnInteraction: false, // tetap auto meski user geser
+                    },
+                    pagination: {
+                        el: el.querySelector('.swiper-pagination'),
+                        clickable: true, // titik bisa diklik
+                    },
+                    slidesPerView: 1, // tampil 1 banner per slide
+                });
+            });
+
+
+            // Venobox
+            new VenoBox({
+                selector: '.venobox',
+                numeration: true,
+                infinigall: true,
+                share: true,
+            }); // Swiper untuk tiap mobil
+            document.querySelectorAll('.carSwiper').forEach((el) => {
+                new Swiper(el, {
+                    loop: true,
+                    navigation: {
+                        nextEl: el.querySelector('.swiper-button-next'),
+                        prevEl: el.querySelector('.swiper-button-prev'),
+                    }
+                });
+            });
+
+            // Venobox
+            new VenoBox({
+                selector: '.venobox',
+                numeration: true,
+                infinigall: true,
+                share: true,
+            });
+        });
+    </script>
 @endsection

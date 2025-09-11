@@ -21,6 +21,7 @@ class Car extends Model
         'type_id',
         'phone',
         'tahun',
+        'price',
         'description',
         'images',
         'keywords',

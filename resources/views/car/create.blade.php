@@ -72,6 +72,16 @@
                         @error('tahun') <div class="text-danger small">{{ $message }}</div> @enderror
                     </div>
 
+                    {{-- Harga --}}
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Harga Mobil <span class="text-danger">*</span></label>
+                        <input type="text" name="price" id="price"
+                            class="form-control @error('price') is-invalid @enderror"
+                            value="{{ old('price') }}" placeholder="250.000.000" required>
+                        @error('price') <div class="text-danger small">{{ $message }}</div> @enderror
+                    </div>
+
+
                     {{-- Description --}}
                     <div class="mb-3">
                         <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
@@ -129,11 +139,13 @@
 @push('plugin_styles')
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.css"/>
 <link href="{{ assetx('cdn','https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css') }}" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
 @endpush
 
 @push('plugin_scripts')
 <script src="{{ assetx('cdn','https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/min/dropzone.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
 <script>
     Dropzone.autoDiscover = false;
     const carDropzone = new Dropzone("#car-dropzone", {
@@ -191,6 +203,14 @@ $(document).ready(function () {
             }
         }
     });
+    document.getElementById('price').addEventListener('input', function (e) {
+        let value = this.value.replace(/\D/g, ""); // hapus semua karakter selain angka
+        if (value) {
+            this.value = new Intl.NumberFormat('id-ID').format(value);
+        } else {
+            this.value = "";
+        }
+    });
 
     // Quill Editor
     var quill = new Quill('#editor', {
@@ -217,6 +237,8 @@ $(document).ready(function () {
     quill.on('text-change', function () {
         $('#description').val(quill.root.innerHTML);
     });
+
+    
 });
 </script>
 @endpush

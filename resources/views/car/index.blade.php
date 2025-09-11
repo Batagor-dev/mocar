@@ -41,6 +41,7 @@
                             <th>Merek</th>
                             <th>Type</th>
                             <th>Tahun</th>
+                            <th>Harga</th>
                             <th>Keywords</th>
                             <th>Excerpt</th>
                             <th>Author</th>
@@ -59,6 +60,7 @@
                                 <td>{{ $item->merek->name ?? '-' }}</td>
                                 <td>{{ $item->type->name ?? '-' }}</td>
                                 <td>{{ $item->tahun }}</td>
+                                <td>Rp {{ number_format($item->price, 0, ',', '.') }}</td>
                                 <td>{{ $item->keywords }}</td>
                                 <td>{{ $item->excerpt }}</td>
                                 <td>{{ $item->author->username ?? '-' }}</td>
