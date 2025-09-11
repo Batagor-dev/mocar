@@ -4,6 +4,10 @@ namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpException;
+use Illuminate\Auth\AuthenticationException;
 
 class Handler extends ExceptionHandler
 {
@@ -48,6 +52,19 @@ class Handler extends ExceptionHandler
 
     public function render($request, Throwable $e)
     {
+        // Tangani AuthenticationException untuk logout paksa
+        if ($e instanceof AuthenticationException) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Unauthenticated.',
+                    'code' => 401,
+                ], 401);
+            }
+            // Redirect ke login untuk web (default Laravel)
+            return redirect()->guest(route('login'));
+        }
+
         // API/Ajax response
         if ($request->expectsJson() || $request->is('api/*')) {
             $statusCode = $e instanceof HttpException ? $e->getStatusCode() : 500;
