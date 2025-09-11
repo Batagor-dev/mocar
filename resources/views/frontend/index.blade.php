@@ -131,7 +131,7 @@
                                 <div class="car__item__text">
                                     <div class="car__item__text__inner">
                                         <div class="label-date">2016</div>
-                                        <h5><a href="#">Porsche cayenne turbo s</a></h5>
+                                        <h5><a href="{{route('car-detail')}}">Porsche cayenne turbo s</a></h5>
                                         <ul>
                                             <li><span>35,000</span> mi</li>
                                             <li>Auto</li>

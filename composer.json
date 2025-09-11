@@ -9,6 +9,7 @@
         "artesaos/seotools": "^1.3",
         "diglactic/laravel-breadcrumbs": "^10.0",
         "guzzlehttp/guzzle": "^7.2",
+        "intervention/image": "2.7",
         "laravel/fortify": "^1.28",
         "laravel/framework": "^10.0",
         "laravel/sanctum": "^3.2",

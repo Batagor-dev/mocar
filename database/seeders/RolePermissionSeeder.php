@@ -27,7 +27,11 @@ class RolePermissionSeeder extends Seeder
             'Menu',
             'Pengaturan SEO',
             'Pengaturan Umum',
-            'Dashboard'
+            'Dashboard',
+            'Banner',
+            'Merek',
+            'Type',
+            'Car',
         ];
         foreach($permission_groups as $group){
             PermissionGroup::create([
@@ -165,6 +169,86 @@ class RolePermissionSeeder extends Seeder
             'permission_group_id'   => PermissionGroup::firstWhere('name','Dashboard')->id,
         ]);
 
+        Permission::create([
+            'name'                  => 'Banner Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Banner Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Banner Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
+        ]);
+        
+        Permission::create([
+            'name'                  => 'Banner Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Merek Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Merek Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Merek Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
+        ]);
+        
+        Permission::create([
+            'name'                  => 'Merek Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Type Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Type Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Type Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
+        ]);
+        
+        Permission::create([
+            'name'                  => 'Type Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Car Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Car Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Car Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+        ]);
+        
+        Permission::create([
+            'name'                  => 'Car Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+        ]);
+
         $role_assign_permissions = [
             'User'              => ['Administrator'],
             'Permission Group'  => ['Administrator'],
@@ -172,7 +256,10 @@ class RolePermissionSeeder extends Seeder
             'Role'              => ['Administrator'],
             'Menu'              => ['Administrator'],
             'Pengaturan SEO'    => ['Administrator'],
-            'Pengaturan Umum'   => ['Administrator'],
+            'Banner'            => ['Administrator'],
+            'Merek'             => ['Administrator'],
+            'Type'              => ['Administrator'],
+            'Car'               => ['Administrator'],
             'Dashboard'         => ['Administrator','User'],
         ];
 

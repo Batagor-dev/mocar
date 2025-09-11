@@ -9,18 +9,24 @@ class FrontController extends Controller
     // Halaman Home
     public function home()
     {
-        return view('frontend.index'); // resources/views/home.blade.php
+        return view('frontend.index');
     }
 
-    // Halaman Blog
+    public function carDetail(){
+        return view('frontend.car-detail');
+    }
+
     public function blog()
     {
-        return view('frontend.blog'); // resources/views/blog.blade.php
+        return view('frontend.blog');
     }
 
-    // Halaman Contact
+    public function blogDetail(){
+        return view('frontend.blog-detail');
+    }
+
     public function contact()
     {
-        return view('frontend.contact'); // resources/views/contact.blade.php
+        return view('frontend.contact');
     }
 }

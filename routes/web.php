@@ -19,14 +19,24 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [App\Http\Controllers\FrontController::class, 'home'])->name('home');
 
-// Route ke Blog
+Route::get('/car-detail', [App\Http\Controllers\FrontController::class, 'carDetail'])->name('car-detail');
+
 Route::get('/blog', [App\Http\Controllers\FrontController::class, 'blog'])->name('blog');
+Route::get('/blog-detail', [App\Http\Controllers\FrontController::class, 'blogDetail'])->name('blog-detail');
 
 // Route ke Contact
 Route::get('/contact', [App\Http\Controllers\FrontController::class, 'contact'])->name('contact');
 
 Route::middleware(['auth', 'verified', 'checking.user'])->group(function () {
     Route::prefix('admin')->group(function () {
-        Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard.index');
+        Route::get('/dashboard',    [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard.index');
+        Route::resource('/banner',  App\Http\Controllers\BannerController::class)->except('show');
+        Route::resource('/merek',   App\Http\Controllers\MerekController::class)->except('show');
+        Route::resource('/type',    App\Http\Controllers\TypeController::class)->except('show');
+
+        // Car
+        Route::post('/car/upload',  [App\Http\Controllers\CarController::class, 'upload'])->name('car.upload');
+        Route::resource('/car',     App\Http\Controllers\CarController::class)->except('show');
+
     });
 });

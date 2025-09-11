@@ -154,5 +154,48 @@ class MenuSeeder extends Seeder
             'menu_id'               => $setting_admin_menu->id,
             'menu_group_id'         => MenuGroup::firstWhere('name','Setting')->id,
         ]);
+
+        MenuGroup::create([
+            'name' => 'Cars Showroom',
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Banner',
+            'route'                 => 'banner.index',
+            'status'                => 'Active',
+            'icon'                  => 'image',
+            'sort'                  => 1,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Merek',
+            'route'                 => 'merek.index',
+            'status'                => 'Active',
+            'icon'                  => 'tag',
+            'sort'                  => 2,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+        Menu::create([
+            'nama'                  => 'Type',
+            'route'                 => 'type.index',
+            'status'                => 'Active',
+            'icon'                  => 'layers',
+            'sort'                  => 3,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+        Menu::create([
+            'nama'                  => 'Car',
+            'route'                 => 'car.index',
+            'status'                => 'Active',
+            'icon'                  => 'truck',
+            'sort'                  => 4,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+
     }
 }

@@ -6,6 +6,10 @@ use Modules\PermissionGroup\Interfaces\PermissionGroupServiceInterface;
 use Modules\Role\Interfaces\RoleServiceInterface;
 use Modules\MenuGroup\Interfaces\MenuGroupServiceInterface;
 use Modules\Menu\Interfaces\MenuServiceInterface;
+use App\Models\Banner;
+use App\Models\Merek;
+use App\Models\Type;
+use App\Models\Car;
 
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
@@ -167,4 +171,76 @@ Breadcrumbs::for('pengaturan-seo.index', function (BreadcrumbTrail $trail) {
 Breadcrumbs::for('profile.index', function (BreadcrumbTrail $trail) {
     $trail->parent('dashboard.index');
     $trail->push('Profile', route('profile.index'));
+});
+
+// Dashboard > Banner
+Breadcrumbs::for('banner.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Banner', route('banner.index'));
+});
+
+// Dashboard > Banner > Banner Create
+Breadcrumbs::for('banner.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('banner.index');
+    $trail->push('Create Banner', route('banner.create'));
+});
+
+// Dashboard > Banner > Banner Edit
+Breadcrumbs::for('banner.edit', function ($trail, Banner $banner) {
+    $trail->parent('banner.index');
+    $trail->push('Edit Banner: ' . $banner->name, route('banner.edit', $banner->uuid));
+});
+
+// Dashboard > Merek
+Breadcrumbs::for('merek.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Merek', route('merek.index'));
+});
+
+// Dashboard > Merek > Merek Create
+Breadcrumbs::for('merek.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('merek.index');
+    $trail->push('Create Merek', route('merek.create'));
+});
+
+// Dashboard > Merek > Merek Edit
+Breadcrumbs::for('merek.edit', function ($trail, Merek $merek) {
+    $trail->parent('merek.index');
+    $trail->push('Edit Merek ' . $merek->name, route('merek.edit', $merek->uuid));
+});
+
+// Dashboard > Type
+Breadcrumbs::for('type.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Type', route('type.index'));
+});
+
+// Dashboard > Type > Type Create
+Breadcrumbs::for('type.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('type.index');
+    $trail->push('Create Type', route('type.create'));
+});
+
+// Dashboard > Type > Type Edit
+Breadcrumbs::for('type.edit', function ($trail, Type $type) {
+    $trail->parent('type.index');
+    $trail->push('Edit Type ' . $type->name, route('type.edit', $type->uuid));
+});
+
+// Dashboard > Car
+Breadcrumbs::for('car.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Car', route('car.index'));
+});
+
+// Dashboard > Car > Car Create
+Breadcrumbs::for('car.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('car.index');
+    $trail->push('Create Car', route('car.create'));
+});
+
+// Dashboard > Car > Car Edit
+Breadcrumbs::for('car.edit', function ($trail, Car $car) {
+    $trail->parent('car.index');
+    $trail->push('Edit Car ' . $car->name, route('car.edit', $car->uuid));
 });
