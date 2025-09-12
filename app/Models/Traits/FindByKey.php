@@ -21,7 +21,6 @@ trait FindByKey
             && $instance->isValidSlug($value)) {
             return $query->where('slug', $value)->first();
         }
-
         // Kalau UUID valid
         if (method_exists($instance, 'isValidUuid') && $instance->isValidUuid($value)) {
             return $query->where('uuid', $value)->first();

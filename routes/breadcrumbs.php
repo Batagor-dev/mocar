@@ -11,6 +11,10 @@ use App\Models\Merek;
 use App\Models\Type;
 use App\Models\Car;
 
+use Modules\Blog\Interfaces\ArticleCategoryServiceInterface;
+use Modules\Blog\Interfaces\ArticleTagServiceInterface;
+use Modules\Blog\Interfaces\ArticleServiceInterface;
+
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 
@@ -171,6 +175,70 @@ Breadcrumbs::for('pengaturan-seo.index', function (BreadcrumbTrail $trail) {
 Breadcrumbs::for('profile.index', function (BreadcrumbTrail $trail) {
     $trail->parent('dashboard.index');
     $trail->push('Profile', route('profile.index'));
+});
+
+// Dashboard > Daftar Kategori Artikel
+Breadcrumbs::for('article-category.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Kategori Artikel', route('article-category.index'));
+});
+
+// Dashboard > Daftar Kategori Artikel > Tambah Kategori
+Breadcrumbs::for('article-category.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('article-category.index');
+    $trail->push('Tambah Kategori', route('article-category.create'));
+});
+
+// Dashboard > Daftar Kategori Artikel > Edit Kategori
+Breadcrumbs::for('article-category.edit', function (BreadcrumbTrail $trail, $id) {
+    $category = app(ArticleCategoryServiceInterface::class)->find($id);
+    $trail->parent('article-category.index');
+    $trail->push('Edit '.$category->title, route('article-category.edit',$id));
+});
+
+// Dashboard > Daftar Artikel
+Breadcrumbs::for('article.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Artikel', route('article.index'));
+});
+
+// Dashboard > Daftar Artikel > Tambah Artikel
+Breadcrumbs::for('article.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('article.index');
+    $trail->push('Tambah Artikel', route('article.create'));
+});
+
+// Dashboard > Daftar Artikel > Edit Artikel
+Breadcrumbs::for('article.edit', function (BreadcrumbTrail $trail, $id) {
+    $category = app(ArticleServiceInterface::class)->find($id);
+    $trail->parent('article.index');
+    $trail->push('Edit '.$category->title, route('article.edit',$id));
+});
+
+// Dashboard > Daftar Artikel > Detail Artikel
+Breadcrumbs::for('article.detail', function (BreadcrumbTrail $trail, $id) {
+    $category = app(ArticleServiceInterface::class)->find($id);
+    $trail->parent('article.index');
+    $trail->push($category->title, route('article.detail',$id));
+});
+
+// Dashboard > Daftar Artikel Tag
+Breadcrumbs::for('article-tag.index', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard.index');
+    $trail->push('Daftar Artikel Tag', route('article-tag.index'));
+});
+
+// Dashboard > Daftar Artikel Tag > Tambah Artikel Tag
+Breadcrumbs::for('article-tag.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('article-tag.index');
+    $trail->push('Tambah Artikel Tag', route('article-tag.create'));
+});
+
+// Dashboard > Daftar Artikel Tag > Edit Artikel
+Breadcrumbs::for('article-tag.edit', function (BreadcrumbTrail $trail, $id) {
+    $category = app(ArticleTagServiceInterface::class)->find($id);
+    $trail->parent('article-tag.index');
+    $trail->push('Edit '.$category->title, route('article-tag.edit',$id));
 });
 
 // Dashboard > Banner

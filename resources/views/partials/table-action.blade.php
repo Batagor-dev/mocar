@@ -42,10 +42,11 @@
                             @csrf
                             @method('PATCH')
                             <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
-                                <option value="Active"   {{ $user->status == 'Active'   ? 'selected' : '' }}>Active</option>
-                                <option value="Non Active" {{ $user->status == 'Non Active' ? 'selected' : '' }}>Non Active</option>
-                                <option value="Banned"   {{ $user->status == 'Banned'   ? 'selected' : '' }}>Banned</option>
-                                <option value="Suspended"{{ $user->status == 'Suspended'? 'selected' : '' }}>Suspended</option>
+                                @foreach($item['options'] as $option)
+                                    <option value="{{ $option['value'] }}" {{ $option['value'] == $item['selected'] ? 'selected' : '' }}>
+                                        {{ $option['label'] }}
+                                    </option>
+                                @endforeach
                             </select>
                         </form>
                     @endcan

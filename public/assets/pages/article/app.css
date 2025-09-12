@@ -1,0 +1,23 @@
+.content-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.content-wrapper table {
+    max-width: 100%;
+    overflow-x: auto;
+    display: block;
+}
+
+.content-wrapper iframe,
+.content-wrapper video {
+    max-width: 100%;
+    height: auto;
+}
+
+.content-wrapper {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}

@@ -8,5 +8,6 @@
     "MenuGroup": true,
     "Menu": true,
     "Pengaturan": true,
-    "Admin": true
+    "Admin": true,
+    "Blog": true
 }

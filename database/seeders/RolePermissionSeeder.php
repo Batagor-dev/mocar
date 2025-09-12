@@ -31,7 +31,10 @@ class RolePermissionSeeder extends Seeder
             'Banner',
             'Merek',
             'Type',
-            'Car',
+            'Car',,
+            'Article',
+            'Article Category',
+            'Article Tag',
         ];
         foreach($permission_groups as $group){
             PermissionGroup::create([
@@ -193,7 +196,7 @@ class RolePermissionSeeder extends Seeder
             'name'                  => 'Banner Update',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
         ]);
-        
+
         Permission::create([
             'name'                  => 'Banner Delete',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
@@ -213,7 +216,7 @@ class RolePermissionSeeder extends Seeder
             'name'                  => 'Merek Update',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
         ]);
-        
+
         Permission::create([
             'name'                  => 'Merek Delete',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
@@ -233,7 +236,7 @@ class RolePermissionSeeder extends Seeder
             'name'                  => 'Type Update',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
         ]);
-        
+
         Permission::create([
             'name'                  => 'Type Delete',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
@@ -253,10 +256,70 @@ class RolePermissionSeeder extends Seeder
             'name'                  => 'Car Update',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
         ]);
-        
+
         Permission::create([
             'name'                  => 'Car Delete',
             'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Category Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Category')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Category Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Category')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Category Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Category')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Category Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Category')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Tag Access',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Tag')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Tag Create',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Tag')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Tag Update',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Tag')->id,
+        ]);
+
+        Permission::create([
+            'name'                  => 'Article Tag Delete',
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Tag')->id,
         ]);
 
         $role_assign_permissions = [
@@ -271,6 +334,9 @@ class RolePermissionSeeder extends Seeder
             'Type'              => ['Administrator'],
             'Car'               => ['Administrator'],
             'Dashboard'         => ['Administrator','User'],
+            'Article'           => ['Administrator'],
+            'Article Category'  => ['Administrator'],
+            'Article Tag'  => ['Administrator'],
         ];
 
         foreach($role_assign_permissions as $group => $roles){

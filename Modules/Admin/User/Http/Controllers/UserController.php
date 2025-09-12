@@ -97,7 +97,14 @@ class UserController extends Controller
                     [
                         'route' => safe_route('user.status',['user' => $row->uuid]),
                         'title' => 'Status Pengguna '.$row->username,
-                        'permission'    => 'User Status'
+                        'permission'    => 'User Status',
+                        'options' => [
+                            ['label' => 'Active', 'value' => 'Active'],
+                            ['label' => 'Non Active', 'value' => 'Non Active'],
+                            ['label' => 'Banned', 'value' => 'Banned'],
+                            ['label' => 'Suspended', 'value' => 'Suspended'],
+                        ],
+                        'selected' => $row->status,
                     ]
                 ]
             ]

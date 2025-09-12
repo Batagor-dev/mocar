@@ -7,57 +7,45 @@ $(function () {
         const oldIds         = selectEL.data('toggle-old') || [];
 
         if(!selectEL.data('select2')){
-            selectEL.select2({
-                placeholder: placeholder,
-                allowClear: true,
-                multiple: multiple,
-                ajax: ajax ? {
-                    url : ajax,
-                    type : 'POST',
-                    dataType : "json",
-                    delay : 250,
-                    data : function(params){
-                        if (params.term && params.term.trim() !== '') {
-                            return {
-                                _token: $('meta[name="csrf-token"]').attr('content'),
-                                search: params.term
-                            };
-                        } else {
-                            return false;
-                        }
-                    },
-                    processResults: function(data){
-                        return {
-                            results: data.map(function(item){
-                                return item;
-                            }),
-                        }
-                    },
-                    cache: true
-                } : null,
-            });
 
-            // Load old/edit value
-            if (oldIds.length) {
+            if (ajax) {
+                // 🔹 Preload semua data sekali
                 $.ajax({
-                    url:ajax,
-                    method:"POST",
-                    data:{
-                        _token: $('meta[name="csrf-token"]').attr('content'),
-                        ids: oldIds
+                    url: ajax,
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content')
                     },
-                    error:function(error){
-                        // console.error(error);
-                    },
-                    success:function(res){
-                        // console.log(res);
-                        res.forEach(item => {
-                            const option = new Option(item.text, item.id, true, true);
-                            selectEL.append(option);
+                    success: function(data) {
+                        // inject data langsung ke select2
+                        selectEL.select2({
+                            placeholder: placeholder,
+                            allowClear: true,
+                            multiple: multiple,
+                            data: data.map(item => ({ id: item.id, text: item.text }))
                         });
+
+                        // kalau ada oldIds (edit form)
+                        if (oldIds.length) {
+                            oldIds.forEach(id => {
+                                const found = data.find(d => d.id == id);
+                                if (found) {
+                                    const option = new Option(found.text, found.id, true, true);
+                                    selectEL.append(option);
+                                }
+                            });
+                            selectEL.trigger('change');
+                        }
                     }
-                })
-                selectEL.trigger('change');
+                });
+            } else {
+                // kalau tidak ada ajax, tetap jalankan select2 biasa
+                selectEL.select2({
+                    placeholder: placeholder,
+                    allowClear: true,
+                    multiple: multiple
+                });
             }
         }
     });

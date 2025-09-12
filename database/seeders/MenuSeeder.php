@@ -197,5 +197,53 @@ class MenuSeeder extends Seeder
             'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
         ]);
 
+
+        MenuGroup::create([
+            'name' => 'Public',
+        ]);
+
+        $article_menu = Menu::create([
+            'nama'                  => 'Article',
+            'route'                 => null,
+            'status'                => 'Active',
+            'icon'                  => 'rss',
+            'sort'                  => 2,
+            'permission_group_id'   => null,
+            'menu_id'               => null,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Category',
+            'route'                 => 'article-category.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 1,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Category')->id,
+            'menu_id'               => $article_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Tag',
+            'route'                 => 'article-tag.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 2,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article Tag')->id,
+            'menu_id'               => $article_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Article',
+            'route'                 => 'article.index',
+            'status'                => 'Active',
+            'icon'                  => '',
+            'sort'                  => 3,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Article')->id,
+            'menu_id'               => $article_menu->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
     }
 }

@@ -14,7 +14,7 @@
 
 <div class="mb-3">
     {{-- LABEL (kecuali checkbox/radio) --}}
-    <label for="{{ $name }}" class="form-label">
+    <label for="{{ $name }}" class="form-label" @if($type == 'hidden') style="display: none;" @endif>
         {{ $label ?: ucfirst(str_replace('_',' ',$name)) }}
     </label>
 
@@ -26,6 +26,7 @@
         @case('password')
         @case('file')
         @case('date')
+        @case('hidden')
             <input
                 type="{{ $type }}"
                 id="{{ $name }}"
