@@ -14,6 +14,11 @@ use Modules\Blog\Interfaces\ArticleTagServiceInterface;
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 
+use App\Models\Banner;
+use App\Models\Car;
+use App\Models\Merek;
+use App\Models\Type;
+
 // Dashboard
 Breadcrumbs::for('dashboard.index', function (BreadcrumbTrail $trail) {
     $trail->push('Dashboard', route('dashboard.index'));

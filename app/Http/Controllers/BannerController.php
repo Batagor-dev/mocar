@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Banner;
 use App\Http\Requests\StoreBannerRequest;
 use App\Http\Requests\UpdateBannerRequest;
-use Image;
+
+use Illuminate\Support\Str;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 
 class BannerController extends Controller
 {
@@ -27,19 +30,31 @@ class BannerController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $filename = time() . '_' . uniqid() . '.jpg';
-            $path = 'banner/' . $filename;
+            $file           = $request->file('photo');
+            $extension      = $file->getClientOriginalExtension();
+
+            $baseName       = Str::slug($request->name);
+            $websiteName    = Str::slug(config('app.name'));
+            $timestamp      = time();
+
+            $path           = storage_path('app/public/banner/');
+            if (!is_dir($path)) {
+                mkdir($path, 0755, true);
+            }
+
+            $filename   = "{$baseName}-{$websiteName}-{$timestamp}.{$extension}";
+
+            $driver         = new GdDriver();
+
+            // Buat ImageManager instance
+            $manager        = new ImageManager($driver); // atau 'imagick' jika tersedia
 
             // Buat dan crop gambar ke 16:9
-            $image = Image::make($file)
-                ->fit(1920, 1080)
-                ->encode('jpg', 90);
+            $resizedImage   = $manager->read($file->getRealPath())->cover(1920, 1080);
 
-            // Simpan ke disk 'public'
-            \Storage::disk('public')->put($path, $image);
+            $resizedImage->save($path . $filename, 90);
 
-            $data['photo'] = $path;
+            $data['photo'] = 'banner/'.$filename;
         }
 
         Banner::create($data);
@@ -60,22 +75,36 @@ class BannerController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('photo')) {
+            $file           = $request->file('photo');
+            $extension      = $file->getClientOriginalExtension();
+
+            $baseName       = Str::slug($request->name);
+            $websiteName    = Str::slug(config('app.name'));
+            $timestamp      = time();
+
+            $path           = storage_path('app/public/banner/');
+            if (!is_dir($path)) {
+                mkdir($path, 0755, true);
+            }
+
+            $filename   = "{$baseName}-{$websiteName}-{$timestamp}.{$extension}";
+
+            $driver         = new GdDriver();
+
+            // Buat ImageManager instance
+            $manager        = new ImageManager($driver); // atau 'imagick' jika tersedia
+
+            // Buat dan crop gambar ke 16:9
+            $resizedImage   = $manager->read($file->getRealPath())->cover(1920, 1080);
+
+            $resizedImage->save($path . $filename, 90);
+
+            $data['photo'] = 'banner/'.$filename;
+
             // Hapus foto lama
             if ($banner->photo && \Storage::disk('public')->exists($banner->photo)) {
                 \Storage::disk('public')->delete($banner->photo);
             }
-
-            $file = $request->file('photo');
-            $filename = time() . '_' . uniqid() . '.jpg';
-            $path = 'banner/' . $filename;
-
-            $image = Image::make($file)
-                ->fit(1920, 1080)
-                ->encode('jpg', 90);
-
-            \Storage::disk('public')->put($path, $image);
-
-            $data['photo'] = $path;
         }
 
         $banner->update($data);
