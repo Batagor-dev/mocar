@@ -31,7 +31,7 @@ class RolePermissionSeeder extends Seeder
             'Banner',
             'Merek',
             'Type',
-            'Car',,
+            'Car',
             'Article',
             'Article Category',
             'Article Tag',
