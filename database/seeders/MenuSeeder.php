@@ -156,49 +156,6 @@ class MenuSeeder extends Seeder
         ]);
 
         MenuGroup::create([
-            'name' => 'Cars Showroom',
-        ]);
-
-        Menu::create([
-            'nama'                  => 'Banner',
-            'route'                 => 'banner.index',
-            'status'                => 'Active',
-            'icon'                  => 'image',
-            'sort'                  => 1,
-            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
-            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
-        ]);
-
-        Menu::create([
-            'nama'                  => 'Merek',
-            'route'                 => 'merek.index',
-            'status'                => 'Active',
-            'icon'                  => 'tag',
-            'sort'                  => 2,
-            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
-            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
-        ]);
-        Menu::create([
-            'nama'                  => 'Type',
-            'route'                 => 'type.index',
-            'status'                => 'Active',
-            'icon'                  => 'layers',
-            'sort'                  => 3,
-            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
-            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
-        ]);
-        Menu::create([
-            'nama'                  => 'Car',
-            'route'                 => 'car.index',
-            'status'                => 'Active',
-            'icon'                  => 'truck',
-            'sort'                  => 4,
-            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
-            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
-        ]);
-
-
-        MenuGroup::create([
             'name' => 'Public',
         ]);
 
@@ -207,7 +164,7 @@ class MenuSeeder extends Seeder
             'route'                 => null,
             'status'                => 'Active',
             'icon'                  => 'rss',
-            'sort'                  => 2,
+            'sort'                  => 3,
             'permission_group_id'   => null,
             'menu_id'               => null,
             'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
@@ -244,6 +201,76 @@ class MenuSeeder extends Seeder
             'permission_group_id'   => PermissionGroup::firstWhere('name','Article')->id,
             'menu_id'               => $article_menu->id,
             'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
+
+        $halaman_depan_menu = Menu::create([
+            'nama'                  => 'Halaman Depan',
+            'route'                 => null,
+            'status'                => 'Active',
+            'icon'                  => 'file',
+            'sort'                  => 4,
+            'permission_group_id'   => null,
+            'menu_id'               => null,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Banner',
+            'route'                 => 'banner.index',
+            'status'                => 'Active',
+            'icon'                  => null,
+            'sort'                  => 1,
+            'menu_id'               => $halaman_depan_menu->id,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Banner')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Public')->id,
+        ]);
+
+        MenuGroup::create([
+            'name' => 'Cars Showroom',
+        ]);
+
+        $cars_menu = Menu::create([
+            'nama'                  => 'Cars Showroom',
+            'route'                 => null,
+            'status'                => 'Active',
+            'icon'                  => 'truck',
+            'sort'                  => 3,
+            'permission_group_id'   => null,
+            'menu_id'               => null,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Merek',
+            'route'                 => 'merek.index',
+            'status'                => 'Active',
+            'icon'                  => null,
+            'sort'                  => 1,
+            'menu_id'               => $cars_menu->id,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Merek')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Type',
+            'route'                 => 'type.index',
+            'status'                => 'Active',
+            'icon'                  => null,
+            'sort'                  => 2,
+            'menu_id'               => $cars_menu->id,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Type')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
+        ]);
+
+        Menu::create([
+            'nama'                  => 'Car',
+            'route'                 => 'car.index',
+            'status'                => 'Active',
+            'icon'                  => null,
+            'sort'                  => 3,
+            'menu_id'               => $cars_menu->id,
+            'permission_group_id'   => PermissionGroup::firstWhere('name','Car')->id,
+            'menu_group_id'         => MenuGroup::firstWhere('name','Cars Showroom')->id,
         ]);
     }
 }

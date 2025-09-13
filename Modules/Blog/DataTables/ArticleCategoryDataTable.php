@@ -37,7 +37,7 @@ class ArticleCategoryDataTable extends BaseDataTable
     {
         $cols = $this->columns;
 
-        if(auth()->user()->canAny('Article Category Update','Article Category Delete')){
+        if(auth()->user()->canAny(['Article Category Update','Article Category Delete'])){
             $cols[] = ['data' => 'action', 'name' => 'action', 'title' => 'Action', 'orderable' => false, 'searchable' => false,'responsivePriority' => 1];
         }
 

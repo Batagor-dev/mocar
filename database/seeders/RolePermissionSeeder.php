@@ -323,11 +323,12 @@ class RolePermissionSeeder extends Seeder
         ]);
 
         $role_assign_permissions = [
-            'User'              => ['Administrator'],
-            'Permission Group'  => ['Administrator'],
-            'Permission'        => ['Administrator'],
-            'Role'              => ['Administrator'],
-            'Menu'              => ['Administrator'],
+            'User'              => [],
+            'Permission Group'  => [],
+            'Permission'        => [],
+            'Role'              => [],
+            'Menu'              => [],
+            'Pengaturan Umum'   => ['Administrator'],
             'Pengaturan SEO'    => ['Administrator'],
             'Banner'            => ['Administrator'],
             'Merek'             => ['Administrator'],
@@ -336,7 +337,7 @@ class RolePermissionSeeder extends Seeder
             'Dashboard'         => ['Administrator','User'],
             'Article'           => ['Administrator'],
             'Article Category'  => ['Administrator'],
-            'Article Tag'  => ['Administrator'],
+            'Article Tag'       => ['Administrator'],
         ];
 
         foreach($role_assign_permissions as $group => $roles){

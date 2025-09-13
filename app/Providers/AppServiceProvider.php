@@ -90,6 +90,10 @@ class AppServiceProvider extends ServiceProvider
                 \App\Helpers\SeoHelper::setFromSettings('general');
             });
 
+            View::composer('layouts.users.main', function ($view) {
+                \App\Helpers\SeoHelper::setFromSettings('general');
+            });
+
 
         }
     }

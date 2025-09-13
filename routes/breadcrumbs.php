@@ -7,6 +7,10 @@ use Admin\Role\Interfaces\RoleServiceInterface;
 use Admin\MenuGroup\Interfaces\MenuGroupServiceInterface;
 use Admin\Menu\Interfaces\MenuServiceInterface;
 
+use Modules\Blog\Interfaces\ArticleServiceInterface;
+use Modules\Blog\Interfaces\ArticleCategoryServiceInterface;
+use Modules\Blog\Interfaces\ArticleTagServiceInterface;
+
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 

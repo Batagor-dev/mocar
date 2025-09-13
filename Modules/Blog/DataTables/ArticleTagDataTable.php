@@ -36,7 +36,7 @@ class ArticleTagDataTable extends BaseDataTable
     {
         $cols = $this->columns;
 
-        if(auth()->user()->canAny('Article Tag Update','Article Tag Delete')){
+        if(auth()->user()->canAny(['Article Tag Update','Article Tag Delete'])){
             $cols[] = ['data' => 'action', 'name' => 'action', 'title' => 'Action', 'orderable' => false, 'searchable' => false,'responsivePriority' => 1];
         }
 

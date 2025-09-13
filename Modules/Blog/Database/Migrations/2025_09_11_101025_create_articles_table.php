@@ -21,7 +21,7 @@ return new class extends Migration
             $table->foreignId('user_id');
             $table->date('published_at')->nullable();
             $table->string('summary',160);
-            $table->text('content');
+            $table->longText('content');
             $table->json('thumbnail')->nullable();
             $table->enum('status', ['Draft', 'Published', 'Archived'])->default('Draft');
             $table->foreign('user_id','foreign_user_table_article')->references('id')->on('users')->onDelete('cascade');
