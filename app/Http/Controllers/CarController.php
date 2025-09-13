@@ -9,7 +9,9 @@ use App\Http\Requests\StoreCarRequest;
 use App\Http\Requests\UpdateCarRequest;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
-use Image;
+use Illuminate\Support\Str;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 
 class CarController extends Controller
 {
@@ -41,30 +43,42 @@ class CarController extends Controller
         return response()->json(['error' => 'No file uploaded'], 400);
     }
 
-    private function processImage($filePath, $filename)
+    private function processImage($filePath, $name)
     {
-        // ukuran target fix
-        $largeWidth = 1920; $largeHeight = 1080;
-        $mediumWidth = 1440; $mediumHeight = 810;
-        $smallWidth = 576;  $smallHeight = 324;
+        $manager = new ImageManager(new GdDriver());
 
-        $paths = [
-            'small'  => "uploads/cars/small/{$filename}",
-            'medium' => "uploads/cars/medium/{$filename}",
-            'large'  => "uploads/cars/large/{$filename}",
+        $sizes = [
+            'large'  => [1920, 1080],
+            'medium' => [1440, 810],
+            'small'  => [576, 324],
         ];
 
-        // Large (1920x1080 fix)
-        $img = Image::make($filePath)->fit($largeWidth, $largeHeight);
-        Storage::disk('public')->put($paths['large'], (string) $img->encode('jpg', 90));
+        // buat base nama SEO
+        $baseName    = Str::slug($name);
+        $websiteName = Str::slug(config('app.name'));
+        $timestamp   = time();
 
-        // Medium (1440x810 fix)
-        $img = Image::make($filePath)->fit($mediumWidth, $mediumHeight);
-        Storage::disk('public')->put($paths['medium'], (string) $img->encode('jpg', 90));
+        $paths = [];
 
-        // Small (576x324 fix)
-        $img = Image::make($filePath)->fit($smallWidth, $smallHeight);
-        Storage::disk('public')->put($paths['small'], (string) $img->encode('jpg', 90));
+        foreach ($sizes as $key => [$w, $h]) {
+            // nama file SEO-friendly
+            $filename = "{$baseName}-{$websiteName}-{$key}-{$timestamp}.jpg";
+
+            // path relatif di storage/app/public
+            $path = "uploads/banner/{$key}/{$filename}";
+
+            // pastikan folder ada
+            Storage::disk('public')->makeDirectory("uploads/banner/{$key}");
+
+            // resize + crop fix 16:9
+            $img = $manager->read($filePath)->cover($w, $h);
+
+            // simpan ke storage public
+            Storage::disk('public')->put($path, (string) $img->encodeByExtension('jpg', 90));
+
+            // simpan path untuk return
+            $paths[$key] = $path;
+        }
 
         return $paths;
     }
@@ -79,10 +93,7 @@ class CarController extends Controller
         foreach ($request->images as $originalPath) {
             $filePath = storage_path('app/public/' . $originalPath);
 
-            // selalu pakai nama unik .jpg
-            $filename = uniqid() . '.jpg';
-
-            $paths = $this->processImage($filePath, $filename);
+            $paths = $this->processImage($filePath, $request->input('name'));
             $finalImages[] = $paths;
 
             // hapus original
@@ -117,9 +128,8 @@ class CarController extends Controller
                 if (str_starts_with($path, 'uploads/cars/original')) {
                     // === GAMBAR BARU ===
                     $filePath = storage_path('app/public/' . $path);
-                    $filename = uniqid() . '.jpg';
 
-                    $paths = $this->processImage($filePath, $filename);
+                    $paths = $this->processImage($filePath, $request->input('name'));
                     $finalImages[] = $paths;
 
                     Storage::disk('public')->delete($path);

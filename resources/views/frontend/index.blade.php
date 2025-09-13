@@ -10,9 +10,10 @@
                     @foreach($banners as $banner)
                         <div class="swiper-slide">
                             <a href="https://wa.me/{{ $banner->phone }}" target="_blank">
-                                <img src="{{ asset('storage/'.$banner->photo) }}" 
-                                    class="hero-img" 
-                                    alt="Banner {{ $loop->iteration }}">
+                                <img src="{{ asset('storage/'.$banner->photo) }}"
+                                    class="hero-img"
+                                    alt="Banner {{ $loop->iteration }}"
+                                    style="height:500px;width:100%;">
                             </a>
                         </div>
                     @endforeach
@@ -23,14 +24,15 @@
                 <!-- Pagination -->
                 <div class="swiper-pagination"></div>
             </div>
-            {{-- Kalau cuma 1 --}}
-            @elseif($banners->count() === 1)
-                <a href="https://wa.me/{{ $banner->phone }}?text=Halo,%20saya%20tertarik%20dengan%20mobil%20{{ urlencode($car->name) }}" target="_blank">
-                    <img src="{{ asset('storage/'.$banners->first()->photo) }}" 
-                        class="hero-img" 
-                        alt="Banner">
-                </a>
-            @endif
+        {{-- Kalau cuma 1 --}}
+        @elseif($banners->count() === 1)
+            <a href="https://wa.me/{{ $banners->first()->phone }}?text=Halo" target="_blank">
+                <img src="{{ asset('storage/'.$banners->first()->photo) }}"
+                    class="hero-img"
+                    alt="Banner"
+                    style="height:500px;width:100%;">
+            </a>
+        @endif
     </section>
     <!-- Hero Section End -->
 
@@ -85,7 +87,7 @@
                                     <button type="submit" class="site-btn flex-fill text-center py-1 px-2">
                                         <i class="fa fa-filter me-1"></i> Filter
                                     </button>
-                                    <a href="{{ route('home') }}" 
+                                    <a href="{{ route('home') }}"
                                     class="site-btn bg-light text-dark border flex-fill text-center py-1 px-2 d-flex align-items-center justify-content-center">
                                         <i class="fa fa-undo me-2"></i> Reset
                                     </a>
@@ -139,11 +141,11 @@
                                         <div class="swiper-wrapper">
                                             @foreach(json_decode($car->images, true) as $image)
                                                 <div class="swiper-slide">
-                                                    <a class="venobox" 
-                                                    data-gall="car-gallery-{{ $car->id }}" 
+                                                    <a class="venobox"
+                                                    data-gall="car-gallery-{{ $car->id }}"
                                                     href="{{ asset('storage/'.$image['medium']) }}">
-                                                        <img src="{{ asset('storage/'.$image['medium']) }}" 
-                                                            alt="{{ $car->name }}" 
+                                                        <img src="{{ asset('storage/'.$image['medium']) }}"
+                                                            alt="{{ $car->name }}"
                                                             class="w-100 rounded">
                                                     </a>
                                                 </div>
