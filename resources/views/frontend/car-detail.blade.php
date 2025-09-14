@@ -1,7 +1,7 @@
 @extends('layouts.users.main')
 @section('content')
 <!-- Car Details Section Begin -->
-<section class="car-details spad">
+<section class="car-details">
     <div class="container-fluid px-0"> {{-- full width --}}
         <div class="row no-gutters">
             <div class="col-12">
@@ -35,53 +35,60 @@
 
             </div>
         </div>
-
+    </div>
+    <div class="container">
         <div class="row mt-4">
-            <div class="col-lg-9 offset-lg-1">
+            <div class="col-12">
 
                 {{-- Info Mobil --}}
                 <div class="car__details__text mt-3">
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <h3>{{ $car->name }}</h3>
-                        <span class="car-price h4 text-primary">
-                            Rp {{ number_format($car->price ?? 0, 0, ',', '.') }}
-                        </span>
+                        <a href="https://wa.me/{{ $car->phone }}?text=Halo,%20saya%20tertarik%20dengan%20mobil%20{{ urlencode($car->name) }}"
+                            class="btn btn-success" target="_blank">
+                                Hubungi Kami
+                        </a>
                     </div>
                     <div class="mb-3">
-                        <strong>Tahun:</strong> {{ $car->tahun ?? '-' }}
+                        <table>
+                            <tr>
+                                <th>Tahun</th>
+                                <td>:</td>
+                                <td>{{ $car->tahun ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <th>Harga</th>
+                                <td>:</td>
+                                <td> Rp {{ number_format($car->price ?? 0, 0, ',', '.') }}</td>
+                            </tr>
+                        </table>
                     </div>
-                    <a href="https://wa.me/{{ $car->phone }}?text=Halo,%20saya%20tertarik%20dengan%20mobil%20{{ urlencode($car->name) }}" 
-                       class="btn btn-success" target="_blank">
-                        Hubungi Kami
-                    </a>
                 </div>
 
                 {{-- Tab deskripsi --}}
                 <div class="car__details__tab mt-4">
-                    <ul class="nav nav-tabs" role="tablist">
-                        <li class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#tabs-1" role="tab">
-                                Vehicle Overview
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#tabs-2" role="tab">
-                                Deskripsi Lengkap
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="tab-content p-3 border border-top-0 rounded-bottom">
-                        <div class="tab-pane active" id="tabs-1" role="tabpanel">
-                            <div class="car__details__tab__info">
-                                {!! $car->excerpt ?? '-' !!}
-                            </div>
-                        </div>
-                        <div class="tab-pane" id="tabs-2" role="tabpanel">
-                            <div class="car__details__tab__info">
-                                {!! $car->description !!}
-                            </div>
-                        </div>
+                    <div class="car__details__tab__info">
+                        {!! $car->description !!}
                     </div>
+                </div>
+
+                <div class="blog__details__share">
+                    <a href="#" class="blog__details__share__item">
+                        <i class="fa fa-facebook"></i>
+                        <span>Share</span>
+                    </a>
+                    <a href="#" class="blog__details__share__item twitter">
+                        <i class="fa fa-twitter"></i>
+                        <span>Share</span>
+                    </a>
+                    <a href="#" class="blog__details__share__item google">
+                        <i class="fa fa-google"></i>
+                        <span>Share</span>
+                    </a>
+                    <a href="#" class="blog__details__share__item linkedin">
+                        <i class="fa fa-linkedin"></i>
+                        <span>Share</span>
+                    </a>
                 </div>
 
             </div>

@@ -22,8 +22,10 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('ho
 
 Route::get('/car/{slug}', [App\Http\Controllers\HomeController::class, 'carDetail'])->name('car.detail');
 
-Route::get('/blog', [App\Http\Controllers\FrontController::class, 'blog'])->name('blog');
-Route::get('/blog-detail', [App\Http\Controllers\FrontController::class, 'blogDetail'])->name('blog-detail');
+Route::prefix('blog')->group(function () {
+    Route::get('/', [App\Http\Controllers\BlogController::class, 'index'])->name('blog');
+    Route::get('/{blog}', [App\Http\Controllers\BlogController::class, 'show'])->name('blog-detail');
+});
 
 // Route ke Contact
 Route::get('/contact', [App\Http\Controllers\FrontController::class, 'contact'])->name('contact');
